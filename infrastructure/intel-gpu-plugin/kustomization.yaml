@@ -3,7 +3,7 @@ kind: Kustomization
 namespace: intel-gpu
 resources:
   - namespace.yaml
-  - https://github.com/intel/intel-device-plugins-for-kubernetes/deployments/gpu_plugin?ref=v0.37.2
+  - https://github.com/intel/intel-device-plugins-for-kubernetes/deployments/gpu_plugin?ref=v0.37.3
 patches:
   # Immich (2) and Jellyfin (1) can share one iGPU without replacing upstream args.
   - path: shared-dev-num-patch.yaml
