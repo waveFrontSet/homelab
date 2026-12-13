@@ -13,7 +13,7 @@ spec:
         kind: HelmRepository
         name: traefik
         namespace: traefik
-      version: "43.1.0"
+      version: "43.2.0"
   install:
     crds: CreateReplace
   upgrade:
