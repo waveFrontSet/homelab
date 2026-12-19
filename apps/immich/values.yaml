@@ -23,7 +23,7 @@ controllers:
       machine-learning:
         image:
           repository: ghcr.io/immich-app/immich-machine-learning
-          tag: v3.4.3
+          tag: v4.0.0
         restartPolicy: Always
         env:
           TZ: Europe/Berlin
@@ -40,7 +40,7 @@ controllers:
       app:
         image:
           repository: ghcr.io/immich-app/immich-server
-          tag: v3.4.3
+          tag: v4.0.0
         env:
           TZ: Europe/Berlin
           DB_HOSTNAME: cnpg-pooler-rw.cnpg-cluster.svc
@@ -48,7 +48,7 @@ controllers:
           DB_DATABASE_NAME: immichdb
           DB_USERNAME: immich
           REDIS_HOSTNAME: localhost
-          IMMICH_MACHINE_LEARNING_URL: http://localhost:3003
+          IMMICH_CONFIG_MACHINE_LEARNING_URL: http://localhost:3003
         envFrom:
           - secretRef:
               name: db-secret
@@ -135,6 +135,8 @@ persistence:
     advancedMounts:
       server:
         machine-learning:
+          - path: /cache
+        app:
           - path: /cache
   ml-throw-away-cache:
     type: emptyDir
