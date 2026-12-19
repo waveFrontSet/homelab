@@ -48,7 +48,7 @@ controllers:
           DB_DATABASE_NAME: immichdb
           DB_USERNAME: immich
           REDIS_HOSTNAME: localhost
-          IMMICH_CONFIG_MACHINE_LEARNING_URL: http://localhost:3003
+          IMMICH_CONFIG_MACHINE_LEARNING_URLS: http://localhost:3003
         envFrom:
           - secretRef:
               name: db-secret
