@@ -21,5 +21,28 @@
   },
   "ignorePaths": [
     "**/flux-system/**"
+  ],
+  "packageRules": [
+    {
+      "description": "Automerge minor and patch updates to the Prometheus/Grafana stack",
+      "matchManagers": ["flux"],
+      "matchFileNames": ["infrastructure/kube-prometheus/helmrelease.yaml"],
+      "matchDepTypes": ["HelmChart"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    },
+    {
+      "description": "Automerge minor and patch updates to pre-commit hooks",
+      "matchManagers": ["pre-commit"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    },
+    {
+      "description": "Automerge minor and patch updates to Homepage and Blocky UI images",
+      "matchManagers": ["helm-values"],
+      "matchPackageNames": ["ghcr.io/gethomepage/homepage", "gabrielduartem/blocky-ui"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    }
   ]
 }
