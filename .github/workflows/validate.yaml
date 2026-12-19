@@ -1,0 +1,27 @@
+name: Validate
+
+on: # yamllint disable-line rule:truthy rule:comments
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  manifests:
+    name: Validate Kubernetes manifests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Set up Flux Schema
+        uses: fluxcd/flux-schema/actions/setup@e7bbf7df6b65276c0b208162ff4d6d6c2ca57eb5 # v0.18.1
+        with:
+          version: v0.18.1
+      - name: Validate manifests and Kustomize builds
+        uses: fluxcd/flux-schema/actions/validate@e7bbf7df6b65276c0b208162ff4d6d6c2ca57eb5 # v0.18.1
+        with:
+          exclude: talos-config
