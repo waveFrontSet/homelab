@@ -48,7 +48,7 @@ controllers:
           DB_DATABASE_NAME: immichdb
           DB_USERNAME: immich
           REDIS_HOSTNAME: localhost
-          IMMICH_MACHINE_LEARNING_URL: http://localhost:3003
+          IMMICH_CONFIG_MACHINE_LEARNING_URL: http://localhost:3003
         envFrom:
           - secretRef:
               name: db-secret
@@ -135,6 +135,8 @@ persistence:
     advancedMounts:
       server:
         machine-learning:
+          - path: /cache
+        app:
           - path: /cache
   ml-throw-away-cache:
     type: emptyDir
