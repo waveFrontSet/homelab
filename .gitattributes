@@ -1,0 +1,4 @@
+*.sops.yaml diff=sopsdiffer
+*.sops.json diff=sopsdiffer
+*.enc.yaml  diff=sopsdiffer
+*.enc.env   diff=sopsdiffer
