@@ -51,7 +51,7 @@ spec:
         status_topic: "hass/status"
         legacy_entity_attributes: true
         legacy_triggers: false
-      permit_join: true
+      permit_join: false
       timezone: UTC
       external_converters: []
       mqtt:
