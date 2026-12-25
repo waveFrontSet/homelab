@@ -20,7 +20,7 @@ controllers:
           TZ: Europe/Berlin
           BASE_URL: https://mealie.${EXTERNAL_DOMAIN}
           DB_ENGINE: postgres
-          POSTGRES_SERVER: cnpg-pooler-rw.cnpg-cluster.svc
+          POSTGRES_SERVER: cnpg-pg18-pooler-rw.cnpg-cluster.svc
           POSTGRES_PORT: "5432"
           POSTGRES_DB: mealiedb
           # authentik OIDC (client id/secret come from the oidc-secret envFrom)

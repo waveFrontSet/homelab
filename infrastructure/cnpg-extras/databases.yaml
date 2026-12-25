@@ -73,6 +73,17 @@ spec:
 apiVersion: postgresql.cnpg.io/v1
 kind: Database
 metadata:
+  name: mealiedb-pg18
+  namespace: cnpg-cluster
+spec:
+  name: mealiedb
+  owner: mealie
+  cluster:
+    name: cnpg-pg18
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
   name: immichdb
   namespace: cnpg-cluster
 spec:
