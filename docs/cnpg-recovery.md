@@ -2,8 +2,8 @@
 
 This restores a **new** CNPG cluster from the physical backups and WAL archive
 in `cnpg-backups`. CNPG does not restore in place. Do not delete the source
-cluster, change application connections, or remove MinIO/Garage until the
-restored cluster has passed validation.
+cluster, change application connections, or remove Garage until the restored
+cluster has passed validation.
 
 > **Scope:** Local recovery requires the NAS-backed S3 service to be healthy. A
 > NAS-loss recovery requires the deferred independent S3 copy; it is not
@@ -18,8 +18,9 @@ restored cluster has passed validation.
 3. Check the source archive before changing anything:
 
    ```sh
-   kubectl -n cnpg-cluster get cluster cnpg-cluster -o yaml
-   kubectl -n cnpg-cluster get backup
+   kubectl -n cnpg-cluster get cluster cnpg-pg18 -o yaml
+   kubectl -n cnpg-cluster get objectstore garage-cnpg-pg18 -o yaml
+   kubectl -n cnpg-cluster get backups.postgresql.cnpg.io
    kubectl -n cnpg-cluster get scheduledbackup
    kubectl -n garage get pods,job,pvc
    ```
@@ -38,9 +39,9 @@ restored cluster has passed validation.
 ## Restore into an isolated cluster first
 
 Create a temporary manifest outside Flux (for example `/tmp/cnpg-restore.yaml`).
-It must point at the S3 service which currently holds the archive. The
-credentials must be a copy of the active CNPG S3 secret in `cnpg-cluster`; do
-not put credentials in this file.
+It reads from Garage through the active `ObjectStore/garage-cnpg-pg18` CR in
+`cnpg-cluster` (which references `cnpg-garage-secret`); do not put credentials
+in this file.
 
 ```yaml
 apiVersion: postgresql.cnpg.io/v1
@@ -49,10 +50,11 @@ metadata:
   name: cnpg-restore
   namespace: cnpg-cluster
 spec:
-  imageName: ghcr.io/cloudnative-pg/postgresql:17.5@sha256:bf8b5075909274326ca1ac71401460bd227a65ac36a303c8366dd40a29c764ea
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-202612210809-standard-trixie@sha256:098d55e73d851849dc7eb0cc4d7f2c93c33c57696bcccccedbde746641e21b54
   instances: 1
   storage:
-    size: 20Gi
+    # Must exceed the restored DB + WAL size as Immich/Paperless grow.
+    size: 10Gi
     storageClass: longhorn-cnpg
   superuserSecret:
     name: cnpg-superuser-password
@@ -64,22 +66,11 @@ spec:
       #   targetTime: "2026-04-02T10:14:00Z"
   externalClusters:
     - name: source
-      barmanObjectStore:
-        destinationPath: s3://cnpg-backups/
-        endpointURL: http://garage-release.garage:3900
-        serverName: cnpg-cluster
-        s3Credentials:
-          accessKeyId:
-            name: cnpg-garage-secret
-            key: AWS_ACCESS_KEY_ID
-          secretAccessKey:
-            name: cnpg-garage-secret
-            key: AWS_SECRET_ACCESS_KEY
-          region:
-            name: cnpg-garage-secret
-            key: AWS_REGION
-        wal:
-          maxParallel: 4
+      plugin:
+        name: barman-cloud.cloudnative-pg.io
+        parameters:
+          barmanObjectName: garage-cnpg-pg18
+          serverName: cnpg-pg18
 ```
 
 For point-in-time recovery, set `recoveryTarget.targetTime` with an explicit UTC
@@ -136,16 +127,16 @@ kubectl -n cnpg-cluster delete cluster cnpg-restore
 Only proceed after the isolated restore is accepted.
 
 1. Keep writes frozen and `cnpg-extras` suspended.
-2. Delete or otherwise isolate the failed `cnpg-cluster`; retain its PVCs until
-   the replacement is proven.
-3. Create a recovery Cluster named `cnpg-cluster`, using the same
-   `bootstrap.recovery` and `externalClusters` source above. Its source
-   `serverName` remains `cnpg-cluster` so it reads the original archive.
+2. Delete or otherwise isolate the failed `cnpg-pg18`; retain its PVCs until the
+   replacement is proven.
+3. Create a recovery Cluster named `cnpg-pg18`, using the same
+   `bootstrap.recovery` and `externalClusters` plugin source above. Its source
+   `serverName` remains `cnpg-pg18` so it reads the original archive.
 4. Before resuming backups, update the Git-managed
-   `Cluster.spec.backup.barmanObjectStore.serverName` to a new, dated value such
-   as `cnpg-cluster-recovered-20260402`. This is mandatory: reusing the source
-   archive prefix can overwrite the only recovery source or trigger CNPG's
-   empty-WAL-archive protection.
+   `Cluster.spec.plugins[].parameters.serverName` (not `ObjectStore`) to a new,
+   dated value such as `cnpg-pg18-recovered-20261225`. This is mandatory:
+   reusing the source archive prefix can overwrite the only recovery source or
+   trigger CNPG's empty-WAL-archive protection.
 5. Restore the normal instance count, wait for the Cluster to be Ready, then
    resume Flux:
 
@@ -154,12 +145,12 @@ Only proceed after the isolated restore is accepted.
    flux reconcile kustomization cnpg-extras -n flux-system --with-source
    ```
 
-6. Verify the stable `cnpg-cluster-rw.cnpg-cluster.svc` and
-   `cnpg-pooler-rw.cnpg-cluster.svc` services, then bring applications back one
-   at a time: Authentik first (OIDC), then Immich, Paperless, Mealie, Blocky,
-   and Scraper. Check each application writes successfully.
-7. Take a new base backup and confirm a subsequent WAL archive before deleting
-   any retained failed-cluster PVCs.
+6. Verify the stable `cnpg-pg18-rw.cnpg-cluster.svc` and
+   `cnpg-pg18-pooler-rw.cnpg-cluster.svc` services, then bring applications back
+   one at a time: Authentik first (OIDC), then Immich, Paperless, Mealie,
+   Blocky, and Scraper. Check each application writes successfully.
+7. Take a new base backup (`method: plugin`) and confirm a subsequent WAL
+   archive before deleting any retained failed-cluster PVCs.
 
 ## Quarterly drill
 
@@ -170,8 +161,3 @@ without suspending Flux or stopping applications. Record:
 - start/end time and achieved RTO;
 - result of all database, extension, role, and application-connectivity checks;
 - any failure and the follow-up owner.
-
-CNPG's native `barmanObjectStore` API used here is deprecated in operator
-versions 1.26 and later. Migrate to the Barman Cloud plugin only after this
-runbook is proven in a drill; do not combine that API migration with an incident
-recovery.
