@@ -5,7 +5,7 @@ authentik:
     # Connect directly to the CNPG primary, NOT the pgbouncer pooler: authentik
     # (post-Redis) relies on PostgreSQL LISTEN/NOTIFY and advisory locks, which
     # are unreliable through a pooled connection.
-    host: cnpg-cluster-rw.cnpg-cluster.svc
+    host: cnpg-pg18-rw.cnpg-cluster.svc
     name: authentikdb
     user: authentik
     port: 5432

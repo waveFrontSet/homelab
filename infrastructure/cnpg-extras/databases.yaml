@@ -138,3 +138,14 @@ spec:
   owner: authentik
   cluster:
     name: cnpg-cluster
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: authentikdb-pg18
+  namespace: cnpg-cluster
+spec:
+  name: authentikdb
+  owner: authentik
+  cluster:
+    name: cnpg-pg18
