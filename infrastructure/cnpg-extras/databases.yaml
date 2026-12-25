@@ -15,6 +15,20 @@ spec:
 apiVersion: postgresql.cnpg.io/v1
 kind: Database
 metadata:
+  name: scrapydb-pg18
+  namespace: cnpg-cluster
+spec:
+  name: scrapydb
+  owner: scrapy
+  cluster:
+    name: cnpg-pg18
+  extensions:
+    - name: vector
+      ensure: present
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
   name: paperlessdb
   namespace: cnpg-cluster
 spec:

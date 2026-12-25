@@ -13,12 +13,12 @@ data:
         uid: scrapydb
         type: grafana-postgresql-datasource
         access: proxy
-        url: cnpg-cluster-rw.cnpg-cluster.svc:5432
+        url: cnpg-pg18-rw.cnpg-cluster.svc:5432
         database: scrapydb
         user: scrapy
         jsonData:
           sslmode: disable
-          postgresVersion: 1600
+          postgresVersion: 1800
         secureJsonData:
           password: $__env{SCRAPY_DB_PASSWORD}
         editable: false
