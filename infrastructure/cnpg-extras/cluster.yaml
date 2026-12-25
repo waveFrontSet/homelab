@@ -90,3 +90,90 @@ spec:
         inRoles:
           - pg_monitor
           - pg_signal_backend
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: cnpg-pg18
+spec:
+  instances: 3
+  primaryUpdateStrategy: unsupervised
+  primaryUpdateMethod: switchover
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-202612210809-standard-trixie@sha256:098d55e73d851849dc7eb0cc4d7f2c93c33c57696bcccccedbde746641e21b54
+  affinity:
+    enablePodAntiAffinity: true
+    topologyKey: kubernetes.io/hostname
+    podAntiAffinityType: required
+  storage:
+    size: 30Gi
+    storageClass: longhorn-cnpg
+  bootstrap:
+    initdb:
+      localeCollate: C
+      localeCType: C
+      encoding: UTF8
+      dataChecksums: true
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: garage-cnpg-pg18
+        serverName: cnpg-pg18
+  superuserSecret:
+    name: cnpg-superuser-password
+  managed:
+    roles:
+      - name: scrapy
+        ensure: present
+        login: true
+        superuser: false
+        passwordSecret:
+          name: scrapy-db-secret
+        inRoles:
+          - pg_monitor
+          - pg_signal_backend
+      - name: paperless
+        ensure: present
+        login: true
+        superuser: false
+        passwordSecret:
+          name: paperless-db-secret
+        inRoles:
+          - pg_monitor
+          - pg_signal_backend
+      - name: blocky
+        ensure: present
+        login: true
+        superuser: false
+        passwordSecret:
+          name: blocky-db-secret
+        inRoles:
+          - pg_monitor
+          - pg_signal_backend
+      - name: mealie
+        ensure: present
+        login: true
+        superuser: false
+        passwordSecret:
+          name: mealie-db-secret
+        inRoles:
+          - pg_monitor
+          - pg_signal_backend
+      - name: immich
+        ensure: present
+        login: true
+        superuser: false
+        passwordSecret:
+          name: immich-db-secret
+        inRoles:
+          - pg_monitor
+          - pg_signal_backend
+      - name: authentik
+        ensure: present
+        login: true
+        superuser: false
+        passwordSecret:
+          name: authentik-db-secret
+        inRoles:
+          - pg_monitor
+          - pg_signal_backend
