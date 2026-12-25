@@ -40,6 +40,17 @@ spec:
 apiVersion: postgresql.cnpg.io/v1
 kind: Database
 metadata:
+  name: paperlessdb-pg18
+  namespace: cnpg-cluster
+spec:
+  name: paperlessdb
+  owner: paperless
+  cluster:
+    name: cnpg-pg18
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
   name: blockydb
   namespace: cnpg-cluster
 spec:
