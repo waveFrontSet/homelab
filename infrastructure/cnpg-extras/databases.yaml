@@ -37,6 +37,17 @@ spec:
 apiVersion: postgresql.cnpg.io/v1
 kind: Database
 metadata:
+  name: blockydb-pg18
+  namespace: cnpg-cluster
+spec:
+  name: blockydb
+  owner: blocky
+  cluster:
+    name: cnpg-pg18
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
   name: mealiedb
   namespace: cnpg-cluster
 spec:
