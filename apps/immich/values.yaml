@@ -43,7 +43,7 @@ controllers:
           tag: v4.0.0
         env:
           TZ: Europe/Berlin
-          DB_HOSTNAME: cnpg-pooler-rw.cnpg-cluster.svc
+          DB_HOSTNAME: cnpg-pg18-pooler-rw.cnpg-cluster.svc
           DB_PORT: "5432"
           DB_DATABASE_NAME: immichdb
           DB_USERNAME: immich
