@@ -1,20 +1,6 @@
 apiVersion: postgresql.cnpg.io/v1
 kind: Database
 metadata:
-  name: scrapydb
-  namespace: cnpg-cluster
-spec:
-  name: scrapydb
-  owner: scrapy
-  cluster:
-    name: cnpg-cluster
-  extensions:
-    - name: vector
-      ensure: present
----
-apiVersion: postgresql.cnpg.io/v1
-kind: Database
-metadata:
   name: scrapydb-pg18
   namespace: cnpg-cluster
 spec:
@@ -25,17 +11,6 @@ spec:
   extensions:
     - name: vector
       ensure: present
----
-apiVersion: postgresql.cnpg.io/v1
-kind: Database
-metadata:
-  name: paperlessdb
-  namespace: cnpg-cluster
-spec:
-  name: paperlessdb
-  owner: paperless
-  cluster:
-    name: cnpg-cluster
 ---
 apiVersion: postgresql.cnpg.io/v1
 kind: Database
@@ -51,17 +26,6 @@ spec:
 apiVersion: postgresql.cnpg.io/v1
 kind: Database
 metadata:
-  name: blockydb
-  namespace: cnpg-cluster
-spec:
-  name: blockydb
-  owner: blocky
-  cluster:
-    name: cnpg-cluster
----
-apiVersion: postgresql.cnpg.io/v1
-kind: Database
-metadata:
   name: blockydb-pg18
   namespace: cnpg-cluster
 spec:
@@ -73,17 +37,6 @@ spec:
 apiVersion: postgresql.cnpg.io/v1
 kind: Database
 metadata:
-  name: mealiedb
-  namespace: cnpg-cluster
-spec:
-  name: mealiedb
-  owner: mealie
-  cluster:
-    name: cnpg-cluster
----
-apiVersion: postgresql.cnpg.io/v1
-kind: Database
-metadata:
   name: mealiedb-pg18
   namespace: cnpg-cluster
 spec:
@@ -91,24 +44,6 @@ spec:
   owner: mealie
   cluster:
     name: cnpg-pg18
----
-apiVersion: postgresql.cnpg.io/v1
-kind: Database
-metadata:
-  name: immichdb
-  namespace: cnpg-cluster
-spec:
-  name: immichdb
-  owner: immich
-  cluster:
-    name: cnpg-cluster
-  extensions:
-    - name: vector
-      ensure: present
-    - name: cube
-      ensure: present
-    - name: earthdistance
-      ensure: present
 ---
 apiVersion: postgresql.cnpg.io/v1
 kind: Database
@@ -127,17 +62,6 @@ spec:
       ensure: present
     - name: earthdistance
       ensure: present
----
-apiVersion: postgresql.cnpg.io/v1
-kind: Database
-metadata:
-  name: authentikdb
-  namespace: cnpg-cluster
-spec:
-  name: authentikdb
-  owner: authentik
-  cluster:
-    name: cnpg-cluster
 ---
 apiVersion: postgresql.cnpg.io/v1
 kind: Database
