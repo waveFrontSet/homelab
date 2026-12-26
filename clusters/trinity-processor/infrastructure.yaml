@@ -64,7 +64,7 @@ spec:
     kind: GitRepository
     name: flux-system
   path: ./infrastructure/cnpg-extras
-  prune: false
+  prune: true
   wait: true
   decryption:
     provider: sops
