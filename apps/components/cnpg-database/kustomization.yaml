@@ -1,0 +1,68 @@
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+# Opt a DB-backed app into a CNPG Database, DatabaseRole, and mirrored Secret
+# on cnpg-pg18. Each consumer supplies:
+#   - a local-config ConfigMap `cnpg-db-config` (in the app's namespace) with
+#     `data.role` and `data.database`
+#   - a single SOPS Secret `cnpg-db-secret` (in the app's namespace,
+#     type: kubernetes.io/basic-auth, stringData: {username, password})
+# Flux decrypts SOPS before kustomize build, so `replacements` mirrors the
+# decrypted credentials into `cnpg-cluster/<role>-cnpg-db-secret`.
+resources:
+  - database.yaml
+replacements:
+  - source:
+      kind: ConfigMap
+      name: cnpg-db-config
+      fieldPath: data.role
+    targets:
+      - select:
+          kind: Database
+        fieldPaths:
+          - spec.owner
+      - select:
+          kind: DatabaseRole
+        fieldPaths:
+          - spec.name
+      - select:
+          kind: DatabaseRole
+        fieldPaths:
+          - metadata.name
+          - spec.passwordSecret.name
+        options:
+          delimiter: "-"
+          index: 0
+      - select:
+          kind: Secret
+          namespace: cnpg-cluster
+        fieldPaths:
+          - metadata.name
+        options:
+          delimiter: "-"
+          index: 0
+  - source:
+      kind: ConfigMap
+      name: cnpg-db-config
+      fieldPath: data.database
+    targets:
+      - select:
+          kind: Database
+        fieldPaths:
+          - spec.name
+      - select:
+          kind: Database
+        fieldPaths:
+          - metadata.name
+        options:
+          delimiter: "-"
+          index: 0
+  - source:
+      kind: Secret
+      name: cnpg-db-secret
+      fieldPath: stringData
+    targets:
+      - select:
+          kind: Secret
+          namespace: cnpg-cluster
+        fieldPaths:
+          - stringData

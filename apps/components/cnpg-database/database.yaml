@@ -1,0 +1,36 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: PLACEHOLDER-cnpg-db-secret
+  namespace: cnpg-cluster
+type: kubernetes.io/basic-auth
+stringData: {}
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: PLACEHOLDER-pg18
+  namespace: cnpg-cluster
+spec:
+  name: PLACEHOLDER
+  owner: PLACEHOLDER
+  cluster:
+    name: cnpg-pg18
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: PLACEHOLDER-pg18
+  namespace: cnpg-cluster
+spec:
+  name: PLACEHOLDER
+  cluster:
+    name: cnpg-pg18
+  ensure: present
+  login: true
+  superuser: false
+  passwordSecret:
+    name: PLACEHOLDER-cnpg-db-secret
+  inRoles:
+    - pg_monitor
+    - pg_signal_backend

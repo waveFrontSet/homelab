@@ -33,7 +33,7 @@ cluster has passed validation.
    **not** suspend it for the isolated rehearsal:
 
    ```sh
-   flux suspend kustomization cnpg-extras -n flux-system
+   flux suspend kustomization cnpg-extras apps-db -n flux-system
    ```
 
 ## Restore into an isolated cluster first
@@ -126,7 +126,7 @@ kubectl -n cnpg-cluster delete cluster cnpg-restore
 
 Only proceed after the isolated restore is accepted.
 
-1. Keep writes frozen and `cnpg-extras` suspended.
+1. Keep writes frozen and `cnpg-extras` / `apps-db` suspended.
 2. Delete or otherwise isolate the failed `cnpg-pg18`; retain its PVCs until the
    replacement is proven.
 3. Create a recovery Cluster named `cnpg-pg18`, using the same
@@ -141,8 +141,9 @@ Only proceed after the isolated restore is accepted.
    resume Flux:
 
    ```sh
-   flux resume kustomization cnpg-extras -n flux-system
+   flux resume kustomization cnpg-extras apps-db -n flux-system
    flux reconcile kustomization cnpg-extras -n flux-system --with-source
+   flux reconcile kustomization apps-db -n flux-system --with-source
    ```
 
 6. Verify the stable `cnpg-pg18-rw.cnpg-cluster.svc` and

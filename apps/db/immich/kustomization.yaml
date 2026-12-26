@@ -1,0 +1,34 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+components:
+  - ../../components/authentik-client
+  - ../../components/cnpg-database
+resources:
+  - namespace.yaml
+  - cnpg-db.yaml
+  - cnpg-db-secret.sops.yaml
+  - immich-library-pvc.yaml
+  - immich-ml-cache-pvc.yaml
+  - helmrelease.yaml
+patches:
+  - target:
+      kind: Database
+    patch: |
+      - op: add
+        path: /spec/extensions
+        value:
+          - name: vector
+            ensure: present
+          - name: cube
+            ensure: present
+          - name: earthdistance
+            ensure: present
+configMapGenerator:
+  - name: immich-values
+    namespace: flux-system
+    files:
+      - values.yaml
+generatorOptions:
+  disableNameSuffixHash: true
+  labels:
+    reconcile.fluxcd.io/watch: Enabled

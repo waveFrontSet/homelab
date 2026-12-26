@@ -1,0 +1,20 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - bjw-s-helmrepo.yaml
+  - homeassistant
+  - homepage
+  - jellyfin
+  - mosquitto
+  - zigbee2mqtt
+configMapGenerator:
+  # Shared values for OIDC client apps, consumed via the authentik-client
+  # Kustomize component (apps/components/authentik-client).
+  - name: authentik-client-values
+    namespace: flux-system
+    files:
+      - values.yaml=authentik-client-values.yaml
+generatorOptions:
+  disableNameSuffixHash: true
+  labels:
+    reconcile.fluxcd.io/watch: Enabled

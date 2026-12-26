@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cnpg-db-config
+  namespace: paperless
+  annotations:
+    config.kubernetes.io/local-config: "true"
+data:
+  role: paperless
+  database: paperlessdb

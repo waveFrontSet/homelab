@@ -1,0 +1,209 @@
+defaultPodOptions:
+  securityContext:
+    runAsUser: 568
+    runAsGroup: 568
+    fsGroup: 568
+    fsGroupChangePolicy: OnRootMismatch
+controllers:
+  server:
+    type: deployment
+    strategy: Recreate
+    initContainers:
+      redis:
+        image:
+          repository: redis
+          tag: 8-alpine
+        restartPolicy: Always
+        resources:
+          requests:
+            cpu: 20m
+            memory: 64Mi
+          limits:
+            memory: 256Mi
+      machine-learning:
+        image:
+          repository: ghcr.io/immich-app/immich-machine-learning
+          tag: v4.0.1
+        restartPolicy: Always
+        env:
+          TZ: Europe/Berlin
+        resources:
+          requests:
+            cpu: 500m
+            memory: 1Gi
+            gpu.intel.com/i915: 1
+          limits:
+            cpu: 4
+            memory: 4Gi
+            gpu.intel.com/i915: 1
+    containers:
+      app:
+        image:
+          repository: ghcr.io/immich-app/immich-server
+          tag: v4.0.1
+        env:
+          TZ: Europe/Berlin
+          DB_HOSTNAME: cnpg-pg18-pooler-rw.cnpg-cluster.svc
+          DB_PORT: "5432"
+          DB_DATABASE_NAME: immichdb
+          DB_USERNAME: immich
+          DB_PASSWORD:
+            valueFrom:
+              secretKeyRef:
+                name: cnpg-db-secret
+                key: password
+          REDIS_HOSTNAME: localhost
+          IMMICH_CONFIG_MACHINE_LEARNING_URLS: http://localhost:3003
+        resources:
+          requests:
+            cpu: 200m
+            memory: 512Mi
+            gpu.intel.com/i915: 1
+          limits:
+            memory: 2Gi
+            gpu.intel.com/i915: 1
+        probes:
+          liveness:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /api/server/ping
+                port: 2283
+              failureThreshold: 3
+              periodSeconds: 30
+              timeoutSeconds: 10
+          readiness:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /api/server/ping
+                port: 2283
+              failureThreshold: 3
+              periodSeconds: 10
+              timeoutSeconds: 3
+          startup:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /api/server/ping
+                port: 2283
+              failureThreshold: 60
+              periodSeconds: 5
+              timeoutSeconds: 3
+service:
+  server:
+    controller: server
+    ports:
+      http:
+        port: 2283
+ingress:
+  server:
+    className: traefik
+    annotations:
+      gethomepage.dev/description: Photo library
+      gethomepage.dev/enabled: "true"
+      gethomepage.dev/group: Apps
+      gethomepage.dev/icon: immich.png
+      gethomepage.dev/name: Immich
+      gethomepage.dev/app: server
+      gethomepage.dev/pod-selector: ""
+    hosts:
+      - host: immich.${EXTERNAL_DOMAIN}
+        paths:
+          - path: /
+            pathType: Prefix
+            service:
+              identifier: server
+              port: http
+      - host: immich.${LOCAL_DOMAIN}
+        paths:
+          - path: /
+            pathType: Prefix
+            service:
+              identifier: server
+              port: http
+persistence:
+  redis-data:
+    type: emptyDir
+    advancedMounts:
+      server:
+        redis:
+          - path: /data
+  ml-cache:
+    existingClaim: immich-ml-cache
+    advancedMounts:
+      server:
+        machine-learning:
+          - path: /cache
+        app:
+          - path: /cache
+  ml-throw-away-cache:
+    type: emptyDir
+    advancedMounts:
+      server:
+        machine-learning:
+          - path: /.cache
+  ml-throw-away-config:
+    type: emptyDir
+    advancedMounts:
+      server:
+        machine-learning:
+          - path: /.config
+  ml-dev-shm:
+    type: emptyDir
+    medium: Memory
+    sizeLimit: 2Gi
+    advancedMounts:
+      server:
+        machine-learning:
+          - path: /dev/shm
+  library:
+    existingClaim: immich-library
+    advancedMounts:
+      server:
+        app:
+          - path: /usr/src/app/upload
+        machine-learning:
+          - path: /usr/src/app/upload
+  upload-originals:
+    type: nfs
+    server: ${NAS_IP}
+    path: /mnt/Personal/Fotos-Immich
+    advancedMounts:
+      server:
+        app:
+          - path: /usr/src/app/upload/library
+        machine-learning:
+          - path: /usr/src/app/upload/library
+            readOnly: true
+  encoded-video:
+    type: nfs
+    server: ${NAS_IP}
+    path: /mnt/Personal/Fotos-Immich/encoded-video
+    advancedMounts:
+      server:
+        app:
+          - path: /usr/src/app/upload/encoded-video
+  thumbs:
+    type: nfs
+    server: ${NAS_IP}
+    path: /mnt/Personal/Fotos/thumbs
+    advancedMounts:
+      server:
+        app:
+          - path: /usr/src/app/upload/thumbs
+  fotos:
+    type: nfs
+    server: ${NAS_IP}
+    path: /mnt/Personal/Fotos
+    advancedMounts:
+      server:
+        app:
+          - path: /external/fotos
+            readOnly: false
+        machine-learning:
+          - path: /external/fotos
+            readOnly: true
