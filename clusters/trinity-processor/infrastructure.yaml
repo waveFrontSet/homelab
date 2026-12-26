@@ -11,7 +11,7 @@ spec:
     kind: GitRepository
     name: flux-system
   path: ./infrastructure/cilium
-  prune: true
+  prune: false
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
@@ -64,7 +64,7 @@ spec:
     kind: GitRepository
     name: flux-system
   path: ./infrastructure/intel-gpu-plugin
-  prune: true
+  prune: false
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
@@ -81,7 +81,7 @@ spec:
     kind: GitRepository
     name: flux-system
   path: ./infrastructure/metallb
-  prune: true
+  prune: false
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
@@ -98,7 +98,7 @@ spec:
     kind: GitRepository
     name: flux-system
   path: ./infrastructure/metallb-extras
-  prune: true
+  prune: false
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
@@ -115,7 +115,7 @@ spec:
     kind: GitRepository
     name: flux-system
   path: ./infrastructure/garage
-  prune: true
+  prune: false
   wait: true
   decryption:
     provider: sops
@@ -139,7 +139,7 @@ spec:
     kind: GitRepository
     name: flux-system
   path: ./infrastructure/nfs-subdir-provisioner
-  prune: true
+  prune: false
   decryption:
     provider: sops
     secretRef:
@@ -165,7 +165,7 @@ spec:
     kind: GitRepository
     name: flux-system
   path: ./infrastructure/cnpg
-  prune: true
+  prune: false
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
@@ -183,7 +183,7 @@ spec:
     kind: GitRepository
     name: flux-system
   path: ./infrastructure/cnpg-barman-plugin
-  prune: true
+  prune: false
   wait: true
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
@@ -223,7 +223,7 @@ spec:
     kind: GitRepository
     name: flux-system
   path: ./infrastructure/cert-manager
-  prune: true
+  prune: false
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
@@ -245,7 +245,7 @@ spec:
     kind: GitRepository
     name: flux-system
   path: ./infrastructure/cert-manager-extras
-  prune: true
+  prune: false
   decryption:
     provider: sops
     secretRef:
@@ -277,7 +277,7 @@ spec:
     kind: GitRepository
     name: flux-system
   path: ./infrastructure/traefik
-  prune: true
+  prune: false
   postBuild:
     substituteFrom:
       - kind: Secret
@@ -298,7 +298,7 @@ spec:
     kind: GitRepository
     name: flux-system
   path: ./infrastructure/longhorn
-  prune: true
+  prune: false
   decryption:
     provider: sops
     secretRef:
@@ -323,4 +323,4 @@ spec:
     kind: GitRepository
     name: flux-system
   path: ./infrastructure/longhorn-extras
-  prune: true
+  prune: false
