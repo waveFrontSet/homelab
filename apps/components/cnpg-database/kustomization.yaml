@@ -6,8 +6,9 @@ kind: Component
 #     `data.role` and `data.database`
 #   - a single SOPS Secret `cnpg-db-secret` (in the app's namespace,
 #     type: kubernetes.io/basic-auth, stringData: {username, password})
-# Flux decrypts SOPS before kustomize build, so `replacements` mirrors the
-# decrypted credentials into `cnpg-cluster/<role>-cnpg-db-secret`.
+# Flux runs kustomize build before SOPS decryption, so `replacements` mirrors
+# both `stringData` and `sops` (encrypted with `mac_only_encrypted: true`)
+# into `cnpg-cluster/<role>-cnpg-db-secret` so Flux decrypts both Secrets.
 resources:
   - database.yaml
 replacements:
@@ -66,3 +67,15 @@ replacements:
           namespace: cnpg-cluster
         fieldPaths:
           - stringData
+  - source:
+      kind: Secret
+      name: cnpg-db-secret
+      fieldPath: sops
+    targets:
+      - select:
+          kind: Secret
+          namespace: cnpg-cluster
+        fieldPaths:
+          - sops
+        options:
+          create: true

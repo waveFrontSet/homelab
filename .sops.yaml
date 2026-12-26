@@ -3,5 +3,6 @@ creation_rules:
     age: >-
       age1d06qu8eegt8wf8pewe8gw50jrrxt8wwzjhqhxgnl7f4myq9dzdxsdrps49
   - encrypted_regex: '^(data|stringData)$'
+    mac_only_encrypted: true
     age: >-
       age1d06qu8eegt8wf8pewe8gw50jrrxt8wwzjhqhxgnl7f4myq9dzdxsdrps49
