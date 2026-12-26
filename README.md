@@ -12,7 +12,7 @@ Important caveat: Because I wanted to have a dualstack network setup, I needed
 to deactivate the default CNI flanel. After applying the machine configs and
 bootstrapping the kubernetes cluster but BEFORE bootstrapping flux, cilium needs
 to be installed manually, preferably via `helm`. See
-[./infrastructure/cilium/README.md](./infrastructure/cilium/README.md) for
+[./infrastructure/controllers/cilium/README.md](./infrastructure/controllers/cilium/README.md) for
 details.
 
 ## Backup and recovery

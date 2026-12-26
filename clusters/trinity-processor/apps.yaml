@@ -5,7 +5,8 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
-    - name: storage-classes
+    - name: infra-configs
+    - name: cnpg-extras
   interval: 10m0s
   retryInterval: 1m
   timeout: 5m
