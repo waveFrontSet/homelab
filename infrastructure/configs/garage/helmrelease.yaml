@@ -29,6 +29,8 @@ spec:
       consistencyMode: "consistent"
       compressionLevel: "1"
       metadataAutoSnapshotInterval: "6h"
+      additionalTopLevelConfig: |
+        metadata_snapshots_dir = "/mnt/meta-snapshots"
       rpcBindAddr: "[::]:3901"
       existingRpcSecret: "garage-bootstrap"
       s3:
@@ -44,6 +46,14 @@ spec:
       data:
         storageClass: "nfs"
         size: 150Gi
+    extraVolumes:
+      - name: meta-snapshots
+        nfs:
+          server: ${NAS_IP}
+          path: /mnt/Personal/Garage-Metadata
+    extraVolumeMounts:
+      - name: meta-snapshots
+        mountPath: /mnt/meta-snapshots
     deployment:
       kind: StatefulSet
       replicaCount: 1
