@@ -24,4 +24,6 @@ jobs:
       - name: Validate manifests and Kustomize builds
         uses: fluxcd/flux-schema/actions/validate@e7bbf7df6b65276c0b208162ff4d6d6c2ca57eb5 # v0.18.1
         with:
-          exclude: talos-config
+          exclude: |
+            talos-config
+            truenas-config
