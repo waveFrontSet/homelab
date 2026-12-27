@@ -31,9 +31,10 @@ provider (WebSocket JSON-RPC 2.0 API).
   (`permissions`) or NFSv4/POSIX1E (`acl`), never both. `recursive` and
   `traverse` default to `false` so existing file trees are never rewritten
   unintentionally.
-- **Least-privilege NFS exports.** NFS shares default to `hosts =
-  var.cluster_node_ips` (the three Talos nodes) unless `hosts` or `networks`
-  are overridden per share. SMB shares are unaffected and managed independently.
+- **Least-privilege NFS exports.** NFS shares default to
+  `hosts = var.cluster_node_ips` (the three Talos nodes) unless `hosts` or
+  `networks` are overridden per share. SMB shares are unaffected and managed
+  independently.
 - **State backend = Garage** via the `s3` backend (`homelab/truenas.tfstate`)
   with native lockfiles, consistent with `../talos-config`. Note the circular
   dependency: Garage itself stores its NFS data and metadata snapshots on this
@@ -71,7 +72,7 @@ user_passwords:
 ```
 
 ```sh
-sops --encrypt truenas-config/secrets.yaml > truenas-config/secrets.sops.yaml
+sops encrypt truenas-config/secrets.yaml > truenas-config/secrets.sops.yaml
 rm truenas-config/secrets.yaml
 ```
 
@@ -89,7 +90,7 @@ users:
 ```
 
 ```sh
-sops --encrypt truenas-config/users.yaml > truenas-config/users.sops.yaml
+sops encrypt truenas-config/users.yaml > truenas-config/users.sops.yaml
 rm truenas-config/users.yaml
 ```
 
@@ -137,8 +138,8 @@ Adopt resources incrementally:
 
 1. Add the matching entries to `terraform.tfvars` (and `users.sops.yaml` for
    human users).
-2. Add the corresponding `import` blocks to `imports.tf` (see commented
-   examples in `imports.tf`).
+2. Add the corresponding `import` blocks to `imports.tf` (see commented examples
+   in `imports.tf`).
 3. Run `terraform plan` and adjust attributes until Terraform plans **only
    imports and 0 in-place updates or replacements**.
 4. Run `terraform apply`, then remove the completed `import` blocks in a
@@ -232,10 +233,10 @@ datasets = {
 - **Changing `acltype`:** Modifying `acltype` on an existing `truenas_dataset`
   forces dataset replacement, which `prevent_destroy = true` deliberately
   blocks.
-- **New nested datasets:** If you create a brand-new parent and child dataset
-  at the same time, apply the parent first (`terraform apply
-  -target='truenas_dataset.this["parent"]'`) so ZFS creates the parent before
-  the child.
-- **POSIX1E ACLs:** TrueNAS requires exactly one `MASK` entry whenever a
-  POSIX1E ACL includes any named `USER` or `GROUP` entry, and canonicalizes
-  entry order (`USER_OBJ`, `USER`, `GROUP_OBJ`, `MASK`, `OTHER`).
+- **New nested datasets:** If you create a brand-new parent and child dataset at
+  the same time, apply the parent first
+  (`terraform apply -target='truenas_dataset.this["parent"]'`) so ZFS creates
+  the parent before the child.
+- **POSIX1E ACLs:** TrueNAS requires exactly one `MASK` entry whenever a POSIX1E
+  ACL includes any named `USER` or `GROUP` entry, and canonicalizes entry order
+  (`USER_OBJ`, `USER`, `GROUP_OBJ`, `MASK`, `OTHER`).
