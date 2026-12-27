@@ -34,10 +34,10 @@ resource "truenas_filesystem_acl" "this" {
     for e in each.value.entries : merge(
       {
         tag   = e.tag
-        perms = e.perms
+        perms = { for k, v in e.perms : k => v if v != null }
       },
       e.type != null ? { type = e.type } : {},
-      e.flags != null ? { flags = e.flags } : {},
+      e.flags != null ? { flags = { for k, v in e.flags : k => v if v != null } } : {},
       e.default != null ? { default = e.default } : {},
       e.who != null ? { who = e.who } : {},
       e.user != null ? { id    = local.user_uids[e.user] } : (
