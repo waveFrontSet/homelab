@@ -68,9 +68,6 @@ human_users = {
   }
 }
 
-# Note on `recursive = true`: set temporarily for the initial permission
-# migration so existing files pick up the new ACLs (traverse stays false, so
-# child datasets are never crossed). Flip back to false (omit) after applying.
 datasets = {
   # --- Pool: Configs ---
 
@@ -89,9 +86,8 @@ datasets = {
     atime   = "OFF"
 
     acl = {
-      owner     = "primary"
-      group     = "family"
-      recursive = true
+      owner = "primary"
+      group = "family"
       entries = [
         {
           tag   = "owner@"
@@ -148,9 +144,8 @@ datasets = {
     atime   = "OFF"
 
     acl = {
-      owner     = "primary"
-      group     = "family"
-      recursive = true
+      owner = "primary"
+      group = "family"
       entries = [
         {
           tag   = "owner@"
@@ -194,9 +189,8 @@ datasets = {
     atime   = "OFF"
 
     acl = {
-      owner     = "cluster_storage"
-      group     = "cluster_storage"
-      recursive = true
+      owner = "cluster_storage"
+      group = "cluster_storage"
       entries = [
         {
           tag   = "owner@"
@@ -225,9 +219,8 @@ datasets = {
     aclmode = "PASSTHROUGH"
 
     acl = {
-      owner     = "primary"
-      group     = "family"
-      recursive = true
+      owner = "primary"
+      group = "family"
       entries = [
         {
           tag   = "owner@"
@@ -275,9 +268,8 @@ datasets = {
     aclmode = "PASSTHROUGH"
 
     acl = {
-      owner     = "primary"
-      group     = "family"
-      recursive = true
+      owner = "primary"
+      group = "family"
       entries = [
         {
           tag   = "owner@"
@@ -357,9 +349,8 @@ datasets = {
     atime   = "OFF"
 
     acl = {
-      owner     = "garage"
-      group     = "cluster_storage"
-      recursive = true
+      owner = "garage"
+      group = "cluster_storage"
       entries = [
         {
           tag   = "owner@"
@@ -393,9 +384,8 @@ datasets = {
     atime   = "OFF"
 
     acl = {
-      owner     = "primary"
-      group     = "family"
-      recursive = true
+      owner = "primary"
+      group = "family"
       entries = [
         {
           tag   = "owner@"
@@ -467,9 +457,8 @@ datasets = {
     atime   = "OFF"
 
     acl = {
-      owner     = "primary"
-      group     = "family"
-      recursive = true
+      owner = "primary"
+      group = "family"
       entries = [
         {
           tag   = "owner@"
@@ -510,9 +499,8 @@ datasets = {
     name = "Personal/Videos/ARMRIP"
 
     acl = {
-      uid       = 568
-      group     = "family"
-      recursive = true
+      uid   = 568
+      group = "family"
       entries = [
         {
           tag   = "owner@"
