@@ -15,6 +15,9 @@ spec:
           containers:
             - name: scraper
               image: ghcr.io/wavefrontset/lcgo-offers:3.0.1
+              securityContext:
+                runAsUser: 3103
+                runAsGroup: 3103
               resources:
                 requests:
                   cpu: 10m
@@ -53,8 +56,10 @@ spec:
               volumeMounts:
                 - mountPath: /spiders
                   name: spiders
+                  readOnly: true
                 - mountPath: /pipelines
                   name: pipelines
+                  readOnly: true
           restartPolicy: OnFailure
           volumes:
             - name: spiders

@@ -1,3 +1,9 @@
+defaultPodOptions:
+  securityContext:
+    runAsUser: 3102
+    runAsGroup: 3102
+    fsGroup: 3102
+    fsGroupChangePolicy: OnRootMismatch
 controllers:
   webserver:
     type: deployment
