@@ -1,5 +1,5 @@
 variable "secrets_file" {
-  description = "Path to the SOPS-encrypted file containing ephemeral secrets (TrueNAS endpoint, API key, optional CA cert, and write-only user passwords)."
+  description = "Path to the SOPS-encrypted file containing ephemeral secrets (TrueNAS endpoint, API key, and write-only user passwords)."
   type        = string
   default     = "secrets.sops.yaml"
 }
@@ -10,8 +10,14 @@ variable "users_file" {
   default     = "users.sops.yaml"
 }
 
+variable "truenas_ca_cert_path" {
+  description = "Optional path to a PEM-encoded CA certificate file for verifying TrueNAS TLS (supports ~ expansion). Mutually exclusive with truenas_insecure = true."
+  type        = string
+  default     = null
+}
+
 variable "truenas_insecure" {
-  description = "Skip TLS certificate verification when connecting to TrueNAS. Keep false when TrueNAS uses a valid certificate or ca_cert is provided in secrets.sops.yaml."
+  description = "Skip TLS certificate verification when connecting to TrueNAS. Mutually exclusive with truenas_ca_cert_path."
   type        = bool
   default     = false
 }

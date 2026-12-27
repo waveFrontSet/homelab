@@ -9,10 +9,9 @@ provider (WebSocket JSON-RPC 2.0 API).
 
 - **Two-file SOPS split (zero secrets in state + private PII).**
   - `secrets.sops.yaml` is decrypted via the ephemeral `carlpett/sops` resource
-    and feeds only provider credentials (`endpoint`, `api_key`, optional
-    `ca_cert`) and write-only `truenas_user.password` attributes. Nothing from
-    this file is ever persisted in state or plan files (requires Terraform ≥
-    1.11).
+    and feeds only provider credentials (`endpoint`, `api_key`) and write-only
+    `truenas_user.password` attributes. Nothing from this file is ever persisted
+    in state or plan files (requires Terraform ≥ 1.11).
   - `users.sops.yaml` is decrypted via `data "sops_file"` and holds personal
     user metadata (`username`, `full_name`, `email`, `uid`, `sshpubkey`) under
     symbolic keys (e.g. `primary`). This keeps personal data encrypted in the
@@ -46,8 +45,9 @@ provider (WebSocket JSON-RPC 2.0 API).
 ### 1. Create a dedicated TrueNAS API key
 
 Create a dedicated administrative service account (e.g. `terraform`) on TrueNAS
-and generate an API key for it. Verify TrueNAS presents a valid TLS certificate
-(or export its CA certificate for `ca_cert`).
+with `FULL_ADMIN` privileges and generate an API key for it. Verify TrueNAS
+presents a valid TLS certificate (or pass the path to a PEM CA certificate file
+via `truenas_ca_cert_path` in `terraform.tfvars`).
 
 ### 2. Create SOPS-encrypted files
 
@@ -60,11 +60,6 @@ Create `secrets.yaml` (gitignored) and encrypt it to `secrets.sops.yaml`:
 truenas:
   endpoint: wss://truenas.homelab/api/current
   api_key: "1-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-  # Optional: PEM CA certificate if using an internal CA instead of Let's Encrypt
-  # ca_cert: |
-  #   -----BEGIN CERTIFICATE-----
-  #   ...
-  #   -----END CERTIFICATE-----
 user_passwords:
   # Optional write-only passwords keyed by symbolic human_users key.
   # Omit a user here to leave its existing TrueNAS password unmanaged.

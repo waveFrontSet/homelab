@@ -16,3 +16,5 @@ service_accounts = {}
 human_users = {}
 
 datasets = {}
+
+truenas_insecure = true

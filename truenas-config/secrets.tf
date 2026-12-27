@@ -21,7 +21,6 @@ locals {
   secrets_raw      = yamldecode(ephemeral.sops_file.secrets.raw)
   truenas_endpoint = local.secrets_raw.truenas.endpoint
   truenas_api_key  = local.secrets_raw.truenas.api_key
-  truenas_ca_cert  = try(local.secrets_raw.truenas.ca_cert, null)
   user_passwords   = try(local.secrets_raw.user_passwords, {})
 
   user_identities = length(var.human_users) > 0 ? try(yamldecode(data.sops_file.users[0].raw).users, {}) : {}
