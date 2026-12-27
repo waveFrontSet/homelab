@@ -105,11 +105,14 @@ IDs, ZFS GUIDs, ACLs, shares, and non-builtin users/groups needed for
 `terraform.tfvars` and `imports.tf`:
 
 ```sh
-# Datasets (includes guid required for truenas_dataset import)
+# Dataset GUIDs required for truenas_dataset import blocks
+zfs list -o name,guid
+
+# Dataset properties (flat=true includes child datasets at top level)
 midclt call pool.dataset.query '[]' \
-  '{"select":["id","name","guid","mountpoint","comments","acltype",
-    "aclmode","compression","atime","recordsize","quota","refquota",
-    "readonly","sync","snapdir"]}' | jq .
+  '{"extra":{"flat":true},"select":["id","name","mountpoint","comments",
+    "acltype","aclmode","compression","atime","recordsize","quota",
+    "refquota","readonly","sync","snapdir"]}' | jq .
 
 # NFS shares (id is imported as a string, e.g. "1")
 midclt call sharing.nfs.query | jq .

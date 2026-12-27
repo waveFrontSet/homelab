@@ -1,7 +1,7 @@
 resource "truenas_dataset" "this" {
   for_each = var.datasets
 
-  name        = each.value.name
+  name        = each.value.name_user_key != null ? "${each.value.name}/${local.user_identities[each.value.name_user_key].username}" : each.value.name
   comments    = each.value.comments
   acltype     = each.value.acltype
   aclmode     = each.value.aclmode

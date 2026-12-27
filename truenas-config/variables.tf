@@ -92,19 +92,20 @@ variable "human_users" {
 variable "datasets" {
   description = "Managed ZFS datasets keyed by logical name. Each dataset can optionally define either POSIX permissions or an ACL (never both), plus 0..n NFS and SMB shares (root or subpath)."
   type = map(object({
-    name        = string
-    comments    = optional(string)
-    acltype     = optional(string)
-    aclmode     = optional(string)
-    share_type  = optional(string)
-    compression = optional(string)
-    atime       = optional(string)
-    recordsize  = optional(string)
-    quota       = optional(number)
-    refquota    = optional(number)
-    readonly    = optional(string)
-    sync        = optional(string)
-    snapdir     = optional(string)
+    name          = string
+    name_user_key = optional(string)
+    comments      = optional(string)
+    acltype       = optional(string)
+    aclmode       = optional(string)
+    share_type    = optional(string)
+    compression   = optional(string)
+    atime         = optional(string)
+    recordsize    = optional(string)
+    quota         = optional(number)
+    refquota      = optional(number)
+    readonly      = optional(string)
+    sync          = optional(string)
+    snapdir       = optional(string)
 
     permissions = optional(object({
       owner     = optional(string)
@@ -151,28 +152,32 @@ variable "datasets" {
     })), {})
 
     smb_shares = optional(map(object({
-      name      = string
-      subpath   = optional(string)
-      comment   = optional(string)
-      enabled   = optional(bool, true)
-      browsable = optional(bool, true)
-      abe       = optional(bool)
-      ro        = optional(bool)
-      purpose   = optional(string)
+      name          = optional(string)
+      name_user_key = optional(string)
+      subpath       = optional(string)
+      comment       = optional(string)
+      enabled       = optional(bool, true)
+      browsable     = optional(bool, true)
+      abe           = optional(bool)
+      ro            = optional(bool)
+      purpose       = optional(string)
       options = optional(object({
-        aapl_name_mangling = optional(bool)
-        acl                = optional(bool)
-        auxsmbconf         = optional(string)
-        durablehandle      = optional(bool)
-        guestok            = optional(bool)
-        home               = optional(bool)
-        hostsallow         = optional(list(string))
-        hostsdeny          = optional(list(string))
-        recyclebin         = optional(bool)
-        shadowcopy         = optional(bool)
-        streams            = optional(bool)
-        timemachine        = optional(bool)
-        timemachine_quota  = optional(number)
+        aapl_name_mangling    = optional(bool)
+        acl                   = optional(bool)
+        auto_dataset_creation = optional(bool)
+        auto_snapshot         = optional(bool)
+        auxsmbconf            = optional(string)
+        dataset_naming_schema = optional(string)
+        durablehandle         = optional(bool)
+        guestok               = optional(bool)
+        home                  = optional(bool)
+        hostsallow            = optional(list(string))
+        hostsdeny             = optional(list(string))
+        recyclebin            = optional(bool)
+        shadowcopy            = optional(bool)
+        streams               = optional(bool)
+        timemachine           = optional(bool)
+        timemachine_quota     = optional(number)
       }))
     })), {})
   }))
@@ -197,5 +202,15 @@ variable "datasets" {
       d.acl == null ? true : (!(d.acl.owner != null && d.acl.uid != null) && !(d.acl.group != null && d.acl.gid != null))
     ])
     error_message = "In dataset acl, set either owner or uid (and either group or gid), not both."
+  }
+
+  validation {
+    condition = alltrue(flatten([
+      for d in var.datasets : [
+        for s in d.smb_shares :
+        (s.name != null) != (s.name_user_key != null)
+      ]
+    ]))
+    error_message = "Each SMB share must set either name or name_user_key, not both."
   }
 }

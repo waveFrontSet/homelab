@@ -27,8 +27,8 @@ resource "truenas_nfs_share" "this" {
 
   # Restrict NFS exports to the Talos nodes by default unless hosts or networks
   # are explicitly overridden on the share. SMB shares are unaffected.
-  hosts    = each.value.hosts != null ? each.value.hosts : (each.value.networks == null ? var.cluster_node_ips : null)
-  networks = each.value.networks
+  hosts    = each.value.hosts != null ? each.value.hosts : (each.value.networks == null ? var.cluster_node_ips : [])
+  networks = each.value.networks != null ? each.value.networks : []
 
   maproot_user  = each.value.maproot_user != null ? try(local.user_names[each.value.maproot_user], each.value.maproot_user) : null
   maproot_group = each.value.maproot_group != null ? try(local.group_names[each.value.maproot_group], each.value.maproot_group) : null
@@ -40,7 +40,7 @@ resource "truenas_nfs_share" "this" {
 resource "truenas_smb_share" "this" {
   for_each = local.smb_shares
 
-  name = each.value.name
+  name = each.value.name_user_key != null ? local.user_identities[each.value.name_user_key].username : each.value.name
   path = each.value.subpath != null ? "${truenas_dataset.this[each.value.dataset_key].mountpoint}/${trimprefix(each.value.subpath, "/")}" : truenas_dataset.this[each.value.dataset_key].mountpoint
 
   comment   = each.value.comment
