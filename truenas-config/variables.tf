@@ -130,13 +130,20 @@ variable "datasets" {
     }))
 
     acl = optional(object({
-      owner     = optional(string)
-      uid       = optional(number)
-      group     = optional(string)
-      gid       = optional(number)
-      recursive = optional(bool, false)
-      traverse  = optional(bool, false)
-      entries = list(object({
+      owner      = optional(string)
+      uid        = optional(number)
+      group      = optional(string)
+      gid        = optional(number)
+      recursive  = optional(bool, false)
+      traverse   = optional(bool, false)
+      owner_perm = optional(string, "FULL_CONTROL")
+      group_perm = optional(string, "MODIFY")
+      users = optional(list(object({
+        user = optional(string)
+        id   = optional(number)
+        perm = string
+      })), [])
+      entries = optional(list(object({
         tag   = string
         type  = optional(string)
         user  = optional(string)
@@ -171,7 +178,7 @@ variable "datasets" {
           INHERITED            = optional(bool)
         }))
         default = optional(bool)
-      }))
+      })))
     }))
 
     nfs_shares = optional(map(object({
@@ -239,6 +246,32 @@ variable "datasets" {
       d.acl == null ? true : (!(d.acl.owner != null && d.acl.uid != null) && !(d.acl.group != null && d.acl.gid != null))
     ])
     error_message = "In dataset acl, set either owner or uid (and either group or gid), not both."
+  }
+
+  validation {
+    condition = alltrue([
+      for d in var.datasets :
+      d.acl == null ? true : !(d.acl.entries != null && length(d.acl.users) > 0)
+    ])
+    error_message = "In dataset acl, set either raw entries or shorthand users, not both."
+  }
+
+  validation {
+    condition = alltrue([
+      for d in var.datasets :
+      d.acl == null || d.acl.entries != null ? true : (d.acl.group != null || d.acl.gid != null)
+    ])
+    error_message = "In dataset acl shorthand mode (entries omitted), group or gid must be set."
+  }
+
+  validation {
+    condition = alltrue(flatten([
+      for d in var.datasets :
+      d.acl == null ? [] : [
+        for u in d.acl.users : (u.user != null) != (u.id != null)
+      ]
+    ]))
+    error_message = "Each entry in acl.users must set either user or id, not both."
   }
 
   validation {

@@ -87,28 +87,7 @@ datasets = {
     acl = {
       owner = "primary"
       group = "family"
-      entries = [
-        {
-          tag   = "owner@"
-          type  = "ALLOW"
-          perms = { BASIC = "FULL_CONTROL" }
-          flags = { BASIC = "INHERIT" }
-        },
-        {
-          tag   = "GROUP"
-          group = "family"
-          type  = "ALLOW"
-          perms = { BASIC = "MODIFY" }
-          flags = { BASIC = "INHERIT" }
-        },
-        {
-          tag   = "USER"
-          user  = "scraper"
-          type  = "ALLOW"
-          perms = { BASIC = "READ" }
-          flags = { BASIC = "INHERIT" }
-        },
-      ]
+      users = [{ user = "scraper", perm = "READ" }]
     }
 
     nfs_shares = {
@@ -145,28 +124,7 @@ datasets = {
     acl = {
       owner = "primary"
       group = "family"
-      entries = [
-        {
-          tag   = "owner@"
-          type  = "ALLOW"
-          perms = { BASIC = "FULL_CONTROL" }
-          flags = { BASIC = "INHERIT" }
-        },
-        {
-          tag   = "GROUP"
-          group = "family"
-          type  = "ALLOW"
-          perms = { BASIC = "MODIFY" }
-          flags = { BASIC = "INHERIT" }
-        },
-        {
-          tag   = "USER"
-          user  = "jellyfin"
-          type  = "ALLOW"
-          perms = { BASIC = "MODIFY" }
-          flags = { BASIC = "INHERIT" }
-        },
-      ]
+      users = [{ user = "jellyfin", perm = "MODIFY" }]
     }
 
     nfs_shares = {
@@ -190,21 +148,6 @@ datasets = {
     acl = {
       owner = "cluster_storage"
       group = "cluster_storage"
-      entries = [
-        {
-          tag   = "owner@"
-          type  = "ALLOW"
-          perms = { BASIC = "FULL_CONTROL" }
-          flags = { BASIC = "INHERIT" }
-        },
-        {
-          tag   = "GROUP"
-          group = "cluster_storage"
-          type  = "ALLOW"
-          perms = { BASIC = "MODIFY" }
-          flags = { BASIC = "INHERIT" }
-        },
-      ]
     }
 
     nfs_shares = {
@@ -220,28 +163,7 @@ datasets = {
     acl = {
       owner = "primary"
       group = "family"
-      entries = [
-        {
-          tag   = "owner@"
-          type  = "ALLOW"
-          perms = { BASIC = "FULL_CONTROL" }
-          flags = { BASIC = "INHERIT" }
-        },
-        {
-          tag   = "GROUP"
-          group = "family"
-          type  = "ALLOW"
-          perms = { BASIC = "MODIFY" }
-          flags = { BASIC = "INHERIT" }
-        },
-        {
-          tag   = "USER"
-          user  = "cluster_storage"
-          type  = "ALLOW"
-          perms = { BASIC = "MODIFY" }
-          flags = { BASIC = "INHERIT" }
-        },
-      ]
+      users = [{ user = "cluster_storage", perm = "MODIFY" }]
     }
 
     nfs_shares = {
@@ -269,35 +191,10 @@ datasets = {
     acl = {
       owner = "primary"
       group = "family"
-      entries = [
-        {
-          tag   = "owner@"
-          type  = "ALLOW"
-          perms = { BASIC = "FULL_CONTROL" }
-          flags = { BASIC = "INHERIT" }
-        },
-        {
-          tag   = "GROUP"
-          group = "family"
-          type  = "ALLOW"
-          perms = { BASIC = "MODIFY" }
-          flags = { BASIC = "INHERIT" }
-        },
-        {
-          # Built-in TrueNAS `apps` user (Immich)
-          tag   = "USER"
-          id    = 568
-          type  = "ALLOW"
-          perms = { BASIC = "MODIFY" }
-          flags = { BASIC = "INHERIT" }
-        },
-        {
-          tag   = "USER"
-          user  = "jellyfin"
-          type  = "ALLOW"
-          perms = { BASIC = "MODIFY" }
-          flags = { BASIC = "INHERIT" }
-        },
+      users = [
+        # Built-in TrueNAS `apps` user (Immich)
+        { id = 568, perm = "MODIFY" },
+        { user = "jellyfin", perm = "MODIFY" },
       ]
     }
 
@@ -350,21 +247,6 @@ datasets = {
     acl = {
       owner = "garage"
       group = "cluster_storage"
-      entries = [
-        {
-          tag   = "owner@"
-          type  = "ALLOW"
-          perms = { BASIC = "FULL_CONTROL" }
-          flags = { BASIC = "INHERIT" }
-        },
-        {
-          tag   = "GROUP"
-          group = "cluster_storage"
-          type  = "ALLOW"
-          perms = { BASIC = "MODIFY" }
-          flags = { BASIC = "INHERIT" }
-        },
-      ]
     }
 
     nfs_shares = {
@@ -385,28 +267,7 @@ datasets = {
     acl = {
       owner = "primary"
       group = "family"
-      entries = [
-        {
-          tag   = "owner@"
-          type  = "ALLOW"
-          perms = { BASIC = "FULL_CONTROL" }
-          flags = { BASIC = "INHERIT" }
-        },
-        {
-          tag   = "GROUP"
-          group = "family"
-          type  = "ALLOW"
-          perms = { BASIC = "MODIFY" }
-          flags = { BASIC = "INHERIT" }
-        },
-        {
-          tag   = "USER"
-          user  = "jellyfin"
-          type  = "ALLOW"
-          perms = { BASIC = "MODIFY" }
-          flags = { BASIC = "INHERIT" }
-        },
-      ]
+      users = [{ user = "jellyfin", perm = "MODIFY" }]
     }
 
     nfs_shares = {
@@ -458,28 +319,7 @@ datasets = {
     acl = {
       owner = "primary"
       group = "family"
-      entries = [
-        {
-          tag   = "owner@"
-          type  = "ALLOW"
-          perms = { BASIC = "FULL_CONTROL" }
-          flags = { BASIC = "INHERIT" }
-        },
-        {
-          tag   = "GROUP"
-          group = "family"
-          type  = "ALLOW"
-          perms = { BASIC = "MODIFY" }
-          flags = { BASIC = "INHERIT" }
-        },
-        {
-          tag   = "USER"
-          user  = "jellyfin"
-          type  = "ALLOW"
-          perms = { BASIC = "MODIFY" }
-          flags = { BASIC = "INHERIT" }
-        },
-      ]
+      users = [{ user = "jellyfin", perm = "MODIFY" }]
     }
 
     nfs_shares = {
@@ -500,28 +340,7 @@ datasets = {
     acl = {
       uid   = 568
       group = "family"
-      entries = [
-        {
-          tag   = "owner@"
-          type  = "ALLOW"
-          perms = { BASIC = "FULL_CONTROL" }
-          flags = { BASIC = "INHERIT" }
-        },
-        {
-          tag   = "GROUP"
-          group = "family"
-          type  = "ALLOW"
-          perms = { BASIC = "MODIFY" }
-          flags = { BASIC = "INHERIT" }
-        },
-        {
-          tag   = "USER"
-          user  = "jellyfin"
-          type  = "ALLOW"
-          perms = { BASIC = "MODIFY" }
-          flags = { BASIC = "INHERIT" }
-        },
-      ]
+      users = [{ user = "jellyfin", perm = "MODIFY" }]
     }
   }
 
