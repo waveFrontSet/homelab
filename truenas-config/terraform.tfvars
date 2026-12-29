@@ -533,12 +533,6 @@ datasets = {
     aclmode       = "PASSTHROUGH"
     atime         = "OFF"
 
-    nfs_shares = {
-      lan = {
-        hosts = []
-      }
-    }
-
     smb_shares = {
       smb = {
         name_user_key = "primary"
@@ -553,12 +547,6 @@ datasets = {
     acltype       = "nfsv4"
     aclmode       = "PASSTHROUGH"
     atime         = "OFF"
-
-    nfs_shares = {
-      lan = {
-        hosts = []
-      }
-    }
 
     smb_shares = {
       smb = {
