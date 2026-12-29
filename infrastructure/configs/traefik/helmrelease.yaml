@@ -54,7 +54,7 @@ spec:
           gethomepage.dev/name: Traefik
           gethomepage.dev/app: traefik
           gethomepage.dev/pod-selector: ""
-        matchRule: Host(`traefik.${EXTERNAL_DOMAIN}`) || Host(`traefik.homelab`)
+        matchRule: Host(`traefik.${EXTERNAL_DOMAIN}`) || Host(`traefik.${LOCAL_DOMAIN}`)
         entryPoints:
           - websecure
         tls: {}

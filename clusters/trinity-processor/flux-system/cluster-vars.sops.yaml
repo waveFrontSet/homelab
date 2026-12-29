@@ -8,6 +8,8 @@ stringData:
     LOCAL_DOMAIN: ENC[AES256_GCM,data:ZTiiRSJ/Pg==,iv:LJl5qVrmktYpf1CBSs0UimwJvhoM5wbEqVJn7aKaIj0=,tag:t0YUNYiRPuIyIQHKi2hppg==,type:str]
     EXTERNAL_DOMAIN: ENC[AES256_GCM,data:numbHMvfz3Yn3P8WvRm42Aqp/axYDA==,iv:gDEnYfWTSOIeIusyfDw5vjEiNYwEMQExiKTFoOJHtNc=,tag:xrcpVL/UdcZeRK/7F475YQ==,type:str]
     NAS_IP: ENC[AES256_GCM,data:+C5u2BbrjJv8aeFZLA==,iv:9oedBq3nHoTOlPUKgSSMfV4VjUmFtB1IEuhb7OZ+icw=,tag:/b6e9rSkH2tJGVGT7/6pPQ==,type:str]
+    ACME_EMAIL: ENC[AES256_GCM,data:6w8BvarymLo8C+ZUjSNu4rmtfT1Vi78Qitu+,iv:2ywPKia985j29ow37s4nzeq+3L+SHtf5vodVfE2uNhI=,tag:cgoxmqB/GFS9yLITrsEzlA==,type:str]
+    DNS_IPV6: ENC[AES256_GCM,data:I3ijlM3lEo6n3rW+3klnKPsiq7fNbfk87/F+o+QBAXX93L5DmBQo,iv:X9lH1orflpxDcV6ZhDOfzvPo3y4Rod6yn7GiDGQaYEo=,tag:RCxxifbb6aWD8fwDTzuGaQ==,type:str]
 sops:
     age:
         - enc: |
@@ -20,6 +22,6 @@ sops:
             -----END AGE ENCRYPTED FILE-----
           recipient: age1d06qu8eegt8wf8pewe8gw50jrrxt8wwzjhqhxgnl7f4myq9dzdxsdrps49
     encrypted_regex: ^(data|stringData)$
-    lastmodified: "2026-06-07T09:56:30Z"
-    mac: ENC[AES256_GCM,data:ZSLnbzBO+xh6V7Ec1bXhrcuZYlGgkNwGlksihYD/kuuzCBpyZjMHh1InTdNCnHuLBIhqKS0cmX6dsdMIzhQXvBI7v6kdaIzMO3msQTIsi559F54/nQRe1WrFweuWpEFsE51x4rLiAkFLZPlH5WYUXCWRLMWUbrC0GRfCIAMZTFY=,iv:avw+845ymT5tYkRzOqGHLm1fz4pE7d81c/SzR/N3T9U=,tag:VG1HWZIw8BEpOppg2LpN9A==,type:str]
+    lastmodified: "2026-12-29T13:22:22Z"
+    mac: ENC[AES256_GCM,data:QXpD8i7iJCQE4kM7PX0NMY7MleZEL5O1bUWffuak1GWvB11/hzCKz+jjh4tOzEUz1tvO1Fqpeur926idlvj3BUy67WN+bGgjB711EMOW9oOAc/f/9OjeXhF3MzDbyoCdDSO68rAovhBewhqm1QAyBzlBi0HRBN+wkB4wa0u6umc=,iv:jq71E2geiBedg47+wFO38oBF2Q6Rs07RLmC9i3KaChk=,tag:FGzANLukFSQAvXdUd8jvTQ==,type:str]
     version: 3.13.1

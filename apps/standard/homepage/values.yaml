@@ -25,7 +25,7 @@ controllers:
               fieldRef:
                 fieldPath: status.podIP
           - name: HOMEPAGE_ALLOWED_HOSTS
-            value: "$(MY_POD_IP):3000,home.homelab,home.${EXTERNAL_DOMAIN},${EXTERNAL_DOMAIN}"
+            value: "$(MY_POD_IP):3000,home.${LOCAL_DOMAIN},home.${EXTERNAL_DOMAIN},${EXTERNAL_DOMAIN}"
         probes:
           liveness:
             enabled: true
@@ -71,7 +71,7 @@ configMaps:
       settings.yaml: |
         providers:
           longhorn:
-            url: http://longhorn.homelab
+            url: http://longhorn.${LOCAL_DOMAIN}
       custom.css: ""
       custom.js: ""
       bookmarks.yaml: |
@@ -120,7 +120,7 @@ ingress:
             service:
               identifier: app
               port: http
-      - host: home.homelab
+      - host: home.${LOCAL_DOMAIN}
         paths:
           - path: /
             pathType: Prefix

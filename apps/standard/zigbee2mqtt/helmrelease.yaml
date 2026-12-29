@@ -125,7 +125,7 @@ spec:
               pathType: ImplementationSpecific
             - path: /api
               pathType: ImplementationSpecific
-        - host: z2m.homelab
+        - host: z2m.${LOCAL_DOMAIN}
           paths:
             - path: /
               pathType: ImplementationSpecific

@@ -64,7 +64,7 @@ entries:
       redirect_uris:
         - url: "https://grafana.${EXTERNAL_DOMAIN}/login/generic_oauth"
           matching_mode: strict
-        - url: "https://grafana.homelab/login/generic_oauth"
+        - url: "https://grafana.${LOCAL_DOMAIN}/login/generic_oauth"
           matching_mode: strict
       property_mappings:
         - !Find [authentik_providers_oauth2.scopemapping, [scope_name, openid]]
@@ -126,9 +126,9 @@ entries:
           matching_mode: strict
         - url: "https://mealie.${EXTERNAL_DOMAIN}/login?direct=1"
           matching_mode: strict
-        - url: "https://mealie.homelab/login"
+        - url: "https://mealie.${LOCAL_DOMAIN}/login"
           matching_mode: strict
-        - url: "https://mealie.homelab/login?direct=1"
+        - url: "https://mealie.${LOCAL_DOMAIN}/login?direct=1"
           matching_mode: strict
       property_mappings:
         - !Find [authentik_providers_oauth2.scopemapping, [scope_name, openid]]
@@ -222,7 +222,7 @@ entries:
       redirect_uris:
         - url: "https://jellyfin.${EXTERNAL_DOMAIN}/sso/OID/redirect/authentik"
           matching_mode: strict
-        - url: "https://jellyfin.homelab/sso/OID/redirect/authentik"
+        - url: "https://jellyfin.${LOCAL_DOMAIN}/sso/OID/redirect/authentik"
           matching_mode: strict
       property_mappings:
         - !Find [authentik_providers_oauth2.scopemapping, [scope_name, openid]]

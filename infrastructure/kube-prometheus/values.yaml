@@ -52,7 +52,7 @@ grafana:
       gethomepage.dev/pod-selector: ""
     hosts:
       - grafana.${EXTERNAL_DOMAIN}
-      - grafana.homelab
+      - grafana.${LOCAL_DOMAIN}
     path: /
   persistence:
     enabled: true

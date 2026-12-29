@@ -169,7 +169,7 @@ configMaps:
         customDNS:
           customTTL: 1h
           mapping:
-            homelab: 192.168.2.18
+            ${LOCAL_DOMAIN}: 192.168.2.18
             ${EXTERNAL_DOMAIN}: 192.168.2.18
 
         clientLookup:
@@ -239,7 +239,7 @@ ingress:
             service:
               identifier: ui
               port: http
-      - host: blocky.homelab
+      - host: blocky.${LOCAL_DOMAIN}
         paths:
           - path: /
             pathType: Prefix
