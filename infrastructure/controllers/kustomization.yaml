@@ -8,3 +8,4 @@ resources:
   - longhorn
   - cnpg
   - intel-gpu-plugin
+  - generic-device-plugin
