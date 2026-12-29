@@ -6,8 +6,6 @@
 # already on target) and gated on Talos health, Longhorn volume health, and
 # Garage readiness before continuing.
 resource "terraform_data" "upgrade" {
-  depends_on = [talos_machine_configuration_apply.this]
-
   triggers_replace = [
     talos_image_factory_schematic.this.id,
     var.talos_version,
@@ -92,7 +90,7 @@ locals {
 resource "terraform_data" "upgrade_k8s" {
   count = var.kubernetes_version == null ? 0 : 1
 
-  depends_on = [terraform_data.upgrade]
+  depends_on = [talos_machine_configuration_apply.this]
 
   triggers_replace = [var.kubernetes_version]
 

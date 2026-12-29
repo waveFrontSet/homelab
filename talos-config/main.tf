@@ -5,22 +5,33 @@ locals {
   # Per-node overrides layered on top of the shared, machine-type-wide config.
   # Kept as a named local so the dry-run dump renders the exact same patch.
   node_patches = {
-    for k, n in var.nodes : k => yamlencode({
-      machine = {
-        install = {
-          disk  = n.install_disk
+    for k, n in var.nodes : k => join("\n---\n", [
+      yamlencode({
+        apiVersion = "v1alpha1"
+        kind       = "UnattendedInstallConfig"
+        installer = {
           image = local.installer_image
         }
+        provisioning = {
+          diskSelector = {
+            match = "disk.dev_path == \"${n.install_disk}\""
+          }
+          wipe = false
+        }
+      }),
+      yamlencode({
         # Hostnames come from DHCP; the provider's default HostnameConfig
         # (auto: stable) conflicts with a static machine.network.hostname.
-        network = {
-          interfaces = [merge(
-            { interface = n.interface, dhcp = true },
-            n.machine_type == "controlplane" ? { vip = { ip = local.cluster_vip } } : {},
-          )]
+        machine = {
+          network = {
+            interfaces = [merge(
+              { interface = n.interface, dhcp = true },
+              n.machine_type == "controlplane" ? { vip = { ip = local.cluster_vip } } : {},
+            )]
+          }
         }
-      }
-    })
+      }),
+    ])
   }
 }
 
@@ -40,7 +51,8 @@ ephemeral "talos_machine_configuration" "this" {
 # Apply config to each node. Secrets travel only through the write-only (_wo)
 # arguments, so the state holds just node metadata and a config hash.
 resource "talos_machine_configuration_apply" "this" {
-  for_each = var.nodes
+  for_each   = var.nodes
+  depends_on = [terraform_data.upgrade]
 
   node = each.value.ip
 

@@ -26,7 +26,7 @@ in
     ++ multiverse.pins {
       # Latest 1.13.x / 1.35.x revisions indexed in nixpkgs-multiverse
       # (nixpkgs moved to 1.14.0 after 1.13.9 and 1.36.0 after 1.35.4).
-      talosctl = "1.13.9";
+      talosctl = "1.14.8";
       kubectl = "1.35.4";
     };
 

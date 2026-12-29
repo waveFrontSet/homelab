@@ -1,4 +1,4 @@
-talos_version      = "v1.13.14"
+talos_version      = "v1.14.9"
 kubernetes_version = "1.35.5"
 
 

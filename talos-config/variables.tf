@@ -49,7 +49,7 @@ variable "talosconfig_path" {
 variable "apply_mode" {
   description = "Apply mode: auto, reboot, no_reboot, staged, or staged_if_needing_reboot. The default never reboots a node on its own — reboot-requiring changes are staged for your next manual reboot."
   type        = string
-  default     = "staged_if_needing_reboot"
+  default     = "auto"
 }
 
 variable "dump_dir" {
