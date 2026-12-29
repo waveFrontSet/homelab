@@ -126,8 +126,3 @@ persistence:
     path: /mnt/Personal/Videos
     globalMounts:
       - path: /videos
-  dri:
-    type: hostPath
-    hostPath: /dev/dri
-    globalMounts:
-      - path: /dev/dri
