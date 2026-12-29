@@ -1,6 +1,3 @@
-# TrueNAS currently uses a self-signed TLS certificate.
-truenas_insecure = true
-
 # Talos node IPs permitted by default on NFS shares (mirrors talos-config/terraform.tfvars).
 cluster_node_ips = [
   "192.168.2.102",
