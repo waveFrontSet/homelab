@@ -171,6 +171,7 @@ configMaps:
           mapping:
             ${LOCAL_DOMAIN}: 192.168.2.18
             ${EXTERNAL_DOMAIN}: 192.168.2.18
+            nas.${EXTERNAL_DOMAIN}: ${NAS_IP}
 
         clientLookup:
           upstream: 192.168.2.1
