@@ -1,5 +1,5 @@
 talos_version      = "v1.14.9"
-kubernetes_version = "1.35.5"
+kubernetes_version = "1.37.4"
 
 
 nodes = {
