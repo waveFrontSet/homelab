@@ -1,0 +1,52 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - flux-system
+  - infrastructure.yaml
+  - apps.yaml
+patches:
+  # Apply shared reconciliation, SOPS decryption, and cluster-vars substitution
+  # defaults to every stage Kustomization declared in infrastructure.yaml / apps.yaml.
+  - target:
+      group: kustomize.toolkit.fluxcd.io
+      version: v1
+      kind: Kustomization
+    patch: |
+      - op: add
+        path: /spec/interval
+        value: 10m0s
+      - op: add
+        path: /spec/retryInterval
+        value: 1m
+      - op: add
+        path: /spec/prune
+        value: true
+      - op: add
+        path: /spec/sourceRef
+        value:
+          kind: GitRepository
+          name: flux-system
+      - op: add
+        path: /spec/decryption
+        value:
+          provider: sops
+          secretRef:
+            name: sops-age
+      - op: add
+        path: /spec/postBuild
+        value:
+          substituteFrom:
+            - kind: Secret
+              name: cluster-vars
+  # Keep the bootstrap flux-system Kustomization free of postBuild (it owns
+  # cluster-vars itself) and retryInterval.
+  - target:
+      group: kustomize.toolkit.fluxcd.io
+      version: v1
+      kind: Kustomization
+      name: flux-system
+    patch: |
+      - op: remove
+        path: /spec/postBuild
+      - op: remove
+        path: /spec/retryInterval

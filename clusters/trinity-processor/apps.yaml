@@ -6,22 +6,8 @@ metadata:
 spec:
   dependsOn:
     - name: infra-configs
-  interval: 10m0s
-  retryInterval: 1m
   timeout: 5m
-  sourceRef:
-    kind: GitRepository
-    name: flux-system
   path: ./apps/standard
-  prune: true
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
-  postBuild:
-    substituteFrom:
-      - kind: Secret
-        name: cluster-vars
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
@@ -33,19 +19,5 @@ spec:
     - name: infra-configs
     - name: cnpg-extras
     - name: apps
-  interval: 10m0s
-  retryInterval: 1m
   timeout: 5m
-  sourceRef:
-    kind: GitRepository
-    name: flux-system
   path: ./apps/db
-  prune: true
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
-  postBuild:
-    substituteFrom:
-      - kind: Secret
-        name: cluster-vars
