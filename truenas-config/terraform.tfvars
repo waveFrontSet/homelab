@@ -8,6 +8,8 @@ cluster_node_ips = [
   "192.168.2.104",
 ]
 
+cloudflare_api_token_wo_version = "2"
+
 groups = {
   family = {
     gid = 3100

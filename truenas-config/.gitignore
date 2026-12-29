@@ -1,6 +1,7 @@
 age.key
 secrets.yaml
 users.yaml
+config.yaml
 state/
 datasets.json
 .terraform/

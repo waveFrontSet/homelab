@@ -10,6 +10,18 @@ variable "users_file" {
   default     = "users.sops.yaml"
 }
 
+variable "config_file" {
+  description = "Path to the SOPS-encrypted file containing non-secret sensitive config (ACME domain and email) that stays encrypted in git."
+  type        = string
+  default     = "config.sops.yaml"
+}
+
+variable "cloudflare_api_token_wo_version" {
+  description = "Version trigger for the write-only Cloudflare API token on the TrueNAS ACME DNS authenticator. Bump after rotating cloudflare.api_token in secrets.sops.yaml."
+  type        = number
+  default     = 1
+}
+
 variable "truenas_ca_cert_path" {
   description = "Optional path to a PEM-encoded CA certificate file for verifying TrueNAS TLS (supports ~ expansion). Mutually exclusive with truenas_insecure = true."
   type        = string
