@@ -22,6 +22,7 @@ in
       jq
       sops
       tflint
+      kubectl-cnpg
     ])
     ++ multiverse.pins {
       # Latest 1.13.x / 1.35.x revisions indexed in nixpkgs-multiverse
