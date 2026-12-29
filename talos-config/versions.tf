@@ -17,10 +17,6 @@ terraform {
     key    = "homelab/talos.tfstate"
     region = "garage"
 
-    endpoints = {
-      s3 = "http://s3.garage.homelab"
-    }
-
     use_path_style              = true
     skip_credentials_validation = true
     skip_region_validation      = true
