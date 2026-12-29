@@ -7,11 +7,12 @@ metadata:
 spec:
   chart:
     spec:
-      chart: ./script/helm/garage
+      chart: garage
+      version: "0.10.9"
       reconcileStrategy: ChartVersion
       sourceRef:
-        kind: GitRepository
-        name: garage-repo
+        kind: HelmRepository
+        name: garage
   interval: 10m
   install:
     crds: CreateReplace
