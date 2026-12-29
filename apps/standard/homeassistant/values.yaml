@@ -11,23 +11,19 @@ controllers:
           requests:
             memory: 1Gi
             cpu: 500m
+            devic.es/zigbee: 1
           limits:
             memory: 4Gi
             cpu: 1
-        securityContext:
-          privileged: true
-          capabilities:
-            add:
-              - NET_ADMIN
-              - NET_RAW
-              - SYS_ADMIN
+            devic.es/zigbee: 1
         lifecycle:
           postStart:
             exec:
               command:
                 - /bin/sh
                 - -c
-                - ln -sf /config-from-cm/configuration.yaml /config/configuration.yaml
+                - ln -sf /config-from-cm/configuration.yaml
+                  /config/configuration.yaml
         probes:
           liveness:
             enabled: true
@@ -59,9 +55,6 @@ controllers:
               failureThreshold: 30
               timeoutSeconds: 1
               periodSeconds: 5
-defaultPodOptions:
-  nodeSelector:
-    kubernetes.io/hostname: ontos
 service:
   webserver:
     controller: webserver
@@ -120,9 +113,3 @@ persistence:
     type: emptyDir
     globalMounts:
       - path: /config/backups
-  zigbee:
-    type: hostPath
-    hostPath: /dev/serial/by-id/usb-Silicon_Labs_Sonoff_Zigbee_3.0_USB_Dongle_Plus_0001-if00-port0
-    hostPathType: CharDevice
-    globalMounts:
-      - path: /dev/ttyUSB0
