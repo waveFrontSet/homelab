@@ -31,6 +31,3 @@ spec:
   superuser: false
   passwordSecret:
     name: PLACEHOLDER-cnpg-db-secret
-  inRoles:
-    - pg_monitor
-    - pg_signal_backend
