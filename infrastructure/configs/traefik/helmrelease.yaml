@@ -50,6 +50,7 @@ spec:
           gethomepage.dev/description: Traefik Dashboard
           gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Cluster & Network
+          gethomepage.dev/href: https://traefik.${EXTERNAL_DOMAIN}
           gethomepage.dev/icon: traefik.png
           gethomepage.dev/name: Traefik
           gethomepage.dev/app: traefik

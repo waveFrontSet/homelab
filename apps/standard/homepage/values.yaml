@@ -1,3 +1,9 @@
+global:
+  templateEvaluation:
+    # Homepage config files use {{HOMEPAGE_VAR_*}} for runtime env substitution;
+    # keep bjw-s app-template from evaluating them as Helm Go templates.
+    excludePaths:
+      - [configMaps, config, data]
 controllers:
   homepage:
     type: deployment
@@ -78,6 +84,7 @@ configMaps:
     data:
       kubernetes.yaml: |
         mode: cluster
+        traefik: true
       settings.yaml: |
         title: Homelab
         providers:
