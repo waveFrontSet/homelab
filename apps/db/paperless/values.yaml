@@ -119,14 +119,7 @@ ingress:
   webserver:
     className: traefik
     annotations:
-      gethomepage.dev/description: Document Management
-      gethomepage.dev/enabled: "true"
-      gethomepage.dev/group: Media & Everyday
-      gethomepage.dev/icon: paperless.png
-      gethomepage.dev/name: Paperless
-      gethomepage.dev/app: paperless
-      gethomepage.dev/pod-selector: ""
-      gethomepage.dev/siteMonitor: http://paperless.paperless.svc:8000
+      gethomepage.dev/enabled: "false"
     hosts:
       - host: paperless.${EXTERNAL_DOMAIN}
         paths:

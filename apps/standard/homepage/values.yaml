@@ -135,6 +135,86 @@ configMaps:
                 - abbr: FX
                   href: https://fluxcd.io/flux/
       services.yaml: |
+        - Media & Everyday:
+            - Jellyfin:
+                icon: jellyfin.png
+                href: https://jellyfin.${EXTERNAL_DOMAIN}
+                description: Music & Video
+                siteMonitor: http://jellyfin-webserver.jellyfin.svc:8096/health
+                namespace: jellyfin
+                app: webserver
+                podSelector: ""
+                widget:
+                  type: jellyfin
+                  url: http://jellyfin-webserver.jellyfin.svc:8096
+                  key: "{{HOMEPAGE_VAR_JELLYFIN_API_KEY}}"
+                  enableBlocks: true
+                  enableNowPlaying: true
+                  enableUser: true
+                  fields: ["movies", "series", "episodes", "songs"]
+            - Immich:
+                icon: immich.png
+                href: https://immich.${EXTERNAL_DOMAIN}
+                description: Photo library
+                siteMonitor: http://immich.immich.svc:2283/api/server/ping
+                namespace: immich
+                app: server
+                podSelector: ""
+                widget:
+                  type: immich
+                  url: http://immich.immich.svc:2283
+                  key: "{{HOMEPAGE_VAR_IMMICH_API_KEY}}"
+                  version: 2
+                  fields: ["photos", "videos", "storage"]
+            - Paperless:
+                icon: paperless.png
+                href: https://paperless.${EXTERNAL_DOMAIN}
+                description: Document Management
+                siteMonitor: http://paperless.paperless.svc:8000
+                namespace: paperless
+                app: paperless
+                podSelector: ""
+                widget:
+                  type: paperlessngx
+                  url: http://paperless.paperless.svc:8000
+                  key: "{{HOMEPAGE_VAR_PAPERLESS_API_KEY}}"
+                  fields: ["total", "inbox"]
+            - Mealie:
+                icon: mealie.png
+                href: https://mealie.${EXTERNAL_DOMAIN}
+                description: Recipes
+                siteMonitor: http://mealie.mealie.svc:9000/api/app/about
+                namespace: mealie
+                app: mealie
+                podSelector: ""
+                widget:
+                  type: mealie
+                  url: http://mealie.mealie.svc:9000
+                  key: "{{HOMEPAGE_VAR_MEALIE_API_KEY}}"
+                  version: 2
+                  fields: ["recipes", "categories", "tags"]
+        - Smart Home:
+            - Homeassistant:
+                icon: home-assistant.png
+                href: https://homeassistant.${EXTERNAL_DOMAIN}
+                description: Home automation
+                siteMonitor: http://homeassistant.homeassistant.svc:8123
+                namespace: homeassistant
+                app: webserver
+                podSelector: ""
+                widget:
+                  type: homeassistant
+                  url: http://homeassistant.homeassistant.svc:8123
+                  key: "{{HOMEPAGE_VAR_HOMEASSISTANT_API_KEY}}"
+                  custom:
+                    - template: "{{HOMEPAGE_VAR_HA_TEMPLATE_1}}"
+                      label: "{{HOMEPAGE_VAR_HA_LABEL_1}}"
+                    - template: "{{HOMEPAGE_VAR_HA_TEMPLATE_2}}"
+                      label: "{{HOMEPAGE_VAR_HA_LABEL_2}}"
+                    - state: "{{HOMEPAGE_VAR_HA_STATE_3}}"
+                      label: "{{HOMEPAGE_VAR_HA_LABEL_3}}"
+                    - template: "{{HOMEPAGE_VAR_HA_TEMPLATE_4}}"
+                      label: "{{HOMEPAGE_VAR_HA_LABEL_4}}"
         - Storage:
             - TrueNAS:
                 icon: truenas.png

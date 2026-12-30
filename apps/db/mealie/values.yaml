@@ -89,14 +89,7 @@ ingress:
   app:
     className: traefik
     annotations:
-      gethomepage.dev/description: Recipes
-      gethomepage.dev/enabled: "true"
-      gethomepage.dev/group: Media & Everyday
-      gethomepage.dev/icon: mealie.png
-      gethomepage.dev/name: Mealie
-      gethomepage.dev/app: mealie
-      gethomepage.dev/pod-selector: ""
-      gethomepage.dev/siteMonitor: http://mealie.mealie.svc:9000/api/app/about
+      gethomepage.dev/enabled: "false"
     hosts:
       - host: mealie.${EXTERNAL_DOMAIN}
         paths:

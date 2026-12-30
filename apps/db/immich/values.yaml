@@ -103,14 +103,7 @@ ingress:
   server:
     className: traefik
     annotations:
-      gethomepage.dev/description: Photo library
-      gethomepage.dev/enabled: "true"
-      gethomepage.dev/group: Media & Everyday
-      gethomepage.dev/icon: immich.png
-      gethomepage.dev/name: Immich
-      gethomepage.dev/app: server
-      gethomepage.dev/pod-selector: ""
-      gethomepage.dev/siteMonitor: http://immich.immich.svc:2283/api/server/ping
+      gethomepage.dev/enabled: "false"
     hosts:
       - host: immich.${EXTERNAL_DOMAIN}
         paths:

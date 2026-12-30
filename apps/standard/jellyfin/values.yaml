@@ -70,14 +70,7 @@ ingress:
   webserver:
     className: traefik
     annotations:
-      gethomepage.dev/description: Music & Video
-      gethomepage.dev/enabled: "true"
-      gethomepage.dev/group: Media & Everyday
-      gethomepage.dev/icon: jellyfin.png
-      gethomepage.dev/name: Jellyfin
-      gethomepage.dev/app: webserver
-      gethomepage.dev/pod-selector: ""
-      gethomepage.dev/siteMonitor: http://jellyfin-webserver.jellyfin.svc:8096/health
+      gethomepage.dev/enabled: "false"
     hosts:
       - host: jellyfin.${EXTERNAL_DOMAIN}
         paths:
