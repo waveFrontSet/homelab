@@ -9,3 +9,5 @@ resources:
   - scheduled-backup.yaml
   - pgbouncer.yaml
   - garage-cnpg-pg18.yaml
+  - podmonitor.yaml
+  - custom-queries.yaml

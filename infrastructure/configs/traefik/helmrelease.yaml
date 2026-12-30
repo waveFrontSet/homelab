@@ -47,14 +47,7 @@ spec:
       dashboard:
         enabled: true
         annotations:
-          gethomepage.dev/description: Traefik Dashboard
-          gethomepage.dev/enabled: "true"
-          gethomepage.dev/group: Cluster & Network
-          gethomepage.dev/href: https://traefik.${EXTERNAL_DOMAIN}
-          gethomepage.dev/icon: traefik.png
-          gethomepage.dev/name: Traefik
-          gethomepage.dev/app: traefik
-          gethomepage.dev/pod-selector: ""
+          gethomepage.dev/enabled: "false"
         matchRule: Host(`traefik.${EXTERNAL_DOMAIN}`) || Host(`traefik.${LOCAL_DOMAIN}`)
         entryPoints:
           - websecure

@@ -51,13 +51,7 @@ server:
     enabled: true
     ingressClassName: traefik
     annotations:
-      gethomepage.dev/description: Identity Provider / SSO
-      gethomepage.dev/enabled: "true"
-      gethomepage.dev/group: Cluster & Network
-      gethomepage.dev/icon: authentik.png
-      gethomepage.dev/name: Authentik
-      gethomepage.dev/pod-selector: ""
-      gethomepage.dev/siteMonitor: http://authentik-server.authentik.svc/-/health/live/
+      gethomepage.dev/enabled: "false"
     hosts:
       - authentik.${EXTERNAL_DOMAIN}
       - authentik.${LOCAL_DOMAIN}

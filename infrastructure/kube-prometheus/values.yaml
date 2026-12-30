@@ -43,14 +43,7 @@ grafana:
     enabled: true
     ingressClassName: traefik
     annotations:
-      gethomepage.dev/description: Dashboards & Monitoring
-      gethomepage.dev/enabled: "true"
-      gethomepage.dev/group: Cluster & Network
-      gethomepage.dev/icon: grafana.png
-      gethomepage.dev/name: Grafana
-      gethomepage.dev/app: grafana
-      gethomepage.dev/pod-selector: ""
-      gethomepage.dev/siteMonitor: http://kube-prometheus-grafana.monitoring.svc/api/health
+      gethomepage.dev/enabled: "false"
     hosts:
       - grafana.${EXTERNAL_DOMAIN}
       - grafana.${LOCAL_DOMAIN}
@@ -85,6 +78,14 @@ alertmanager:
           resources:
             requests:
               storage: 2Gi
+# Talos binds controller-manager, scheduler, and kube-proxy metrics to
+# 127.0.0.1 by default, so kube-prometheus cannot scrape them on node IPs.
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeProxy:
+  enabled: false
 additionalPrometheusRulesMap:
   pod-terminations:
     groups:

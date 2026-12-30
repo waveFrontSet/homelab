@@ -28,3 +28,7 @@ spec:
         serverName: cnpg-pg18
   superuserSecret:
     name: cnpg-superuser-password
+  monitoring:
+    customQueriesConfigMap:
+      - name: cnpg-custom-queries
+        key: queries

@@ -73,11 +73,14 @@ serviceAccount:
 defaultPodOptions:
   automountServiceAccountToken: true
   # Pods resolve external domains via CoreDNS -> router -> public DNS.
-  # Pin TrueNAS to its LAN IP so the widget uses HTTPS with its ACME cert.
+  # Pin TrueNAS and Traefik to their LAN IPs so widgets use HTTPS with valid certs.
   hostAliases:
     - ip: "${NAS_IP}"
       hostnames:
         - nas.${EXTERNAL_DOMAIN}
+    - ip: "192.168.2.18"
+      hostnames:
+        - traefik.${EXTERNAL_DOMAIN}
 configMaps:
   config:
     enabled: true
@@ -102,11 +105,11 @@ configMaps:
           - Storage:
               tab: Infra
               style: row
-              columns: 3
+              columns: 4
           - Cluster & Network:
               tab: Infra
               style: row
-              columns: 4
+              columns: 3
           - Homelab:
               tab: Infra
           - Docs:
@@ -160,12 +163,19 @@ configMaps:
                 namespace: immich
                 app: server
                 podSelector: ""
-                widget:
-                  type: immich
-                  url: http://immich.immich.svc:2283
-                  key: "{{HOMEPAGE_VAR_IMMICH_API_KEY}}"
-                  version: 2
-                  fields: ["photos", "videos", "storage"]
+                widgets:
+                  - type: immich
+                    url: http://immich.immich.svc:2283
+                    key: "{{HOMEPAGE_VAR_IMMICH_API_KEY}}"
+                    version: 2
+                    fields: ["photos", "videos", "storage"]
+                  - type: prometheusmetric
+                    url: http://kube-prometheus-kube-prome-prometheus.monitoring.svc:9090
+                    metrics:
+                      - label: Uploads (7d)
+                        query: 'max(immich_uploads_last_7d) or vector(0)'
+                        format:
+                          type: number
             - Paperless:
                 icon: paperless.png
                 href: https://paperless.${EXTERNAL_DOMAIN}
@@ -234,6 +244,173 @@ configMaps:
                 namespace: garage
                 app: garage
                 podSelector: ""
+                widget:
+                  type: prometheusmetric
+                  url: http://kube-prometheus-kube-prome-prometheus.monitoring.svc:9090
+                  metrics:
+                    - label: Nodes OK
+                      query: 'sum(cluster_storage_nodes_ok)'
+                      format:
+                        type: number
+                    - label: Used
+                      query: 'sum(garage_local_disk_total - garage_local_disk_avail)'
+                      format:
+                        type: bytes
+                    - label: Free
+                      query: 'sum(garage_local_disk_avail)'
+                      format:
+                        type: bytes
+                    - label: S3 Req (24h)
+                      query: 'sum(increase(api_s3_request_counter[24h]))'
+                      format:
+                        type: number
+            - PostgreSQL:
+                icon: postgres.png
+                description: CloudNativePG (pg18)
+                namespace: cnpg-cluster
+                app: cnpg-pg18
+                podSelector: cnpg.io/cluster=cnpg-pg18
+                widget:
+                  type: prometheusmetric
+                  url: http://kube-prometheus-kube-prome-prometheus.monitoring.svc:9090
+                  metrics:
+                    - label: Instances
+                      query: 'sum(cnpg_collector_up{cluster="cnpg-pg18"})'
+                      format:
+                        type: number
+                    - label: Connections
+                      query: 'sum(cnpg_backends_total{cluster="cnpg-pg18"})'
+                      format:
+                        type: number
+                    - label: Backup Age
+                      query: 'time() - max(barman_cloud_cloudnative_pg_io_last_available_backup_timestamp{cluster="cnpg-pg18"})'
+                      format:
+                        type: duration
+                    - label: WAL Age
+                      query: 'max(cnpg_pg_stat_archiver_seconds_since_last_archival{cluster="cnpg-pg18"})'
+                      format:
+                        type: duration
+        - Cluster & Network:
+            - Grafana:
+                icon: grafana.png
+                href: https://grafana.${EXTERNAL_DOMAIN}
+                description: Dashboards & Monitoring
+                siteMonitor: http://kube-prometheus-grafana.monitoring.svc/api/health
+                namespace: monitoring
+                app: grafana
+                podSelector: app.kubernetes.io/name=grafana
+                widget:
+                  type: grafana
+                  version: 2
+                  alerts: alertmanager
+                  url: http://kube-prometheus-grafana.monitoring.svc
+                  username: "{{HOMEPAGE_VAR_GRAFANA_USER}}"
+                  password: "{{HOMEPAGE_VAR_GRAFANA_PASSWORD}}"
+                  fields: ["dashboards", "datasources", "alertstriggered"]
+            - Prometheus:
+                icon: prometheus.png
+                description: Metrics & Alerts
+                siteMonitor: http://kube-prometheus-kube-prome-prometheus.monitoring.svc:9090/-/healthy
+                namespace: monitoring
+                app: prometheus
+                podSelector: app.kubernetes.io/name=prometheus
+                widgets:
+                  - type: prometheus
+                    url: http://kube-prometheus-kube-prome-prometheus.monitoring.svc:9090
+                    fields: ["targets_up", "targets_down"]
+                  - type: prometheusmetric
+                    url: http://kube-prometheus-kube-prome-prometheus.monitoring.svc:9090
+                    metrics:
+                      - label: Firing Alerts
+                        query: 'count(ALERTS{alertstate="firing", alertname!="Watchdog"}) or vector(0)'
+                        format:
+                          type: number
+                      - label: Restarts (24h)
+                        query: 'sum(increase(kube_pod_container_status_restarts_total[24h]))'
+                        format:
+                          type: number
+            - Traefik:
+                icon: traefik.png
+                href: https://traefik.${EXTERNAL_DOMAIN}
+                description: Traefik Dashboard
+                siteMonitor: https://traefik.${EXTERNAL_DOMAIN}/api/overview
+                namespace: traefik
+                app: traefik
+                podSelector: ""
+                widget:
+                  type: traefik
+                  url: https://traefik.${EXTERNAL_DOMAIN}
+                  fields: ["routers", "services", "middleware"]
+            - Blocky:
+                icon: blocky.png
+                href: https://blocky.${EXTERNAL_DOMAIN}
+                description: DNS Filtering
+                siteMonitor: http://blocky-svc.blocky.svc:4000/api/blocking/status
+                namespace: blocky
+                app: blocky
+                podSelector: ""
+                widget:
+                  type: prometheusmetric
+                  url: http://kube-prometheus-kube-prome-prometheus.monitoring.svc:9090
+                  metrics:
+                    - label: Queries (24h)
+                      query: 'sum(increase(blocky_response_total[24h]))'
+                      format:
+                        type: number
+                    - label: Blocked
+                      query: '(sum(increase(blocky_response_total{response_type="BLOCKED"}[24h])) / clamp_min(sum(increase(blocky_response_total[24h])), 1)) * 100'
+                      format:
+                        type: number
+                        suffix: "%"
+                        options:
+                          maximumFractionDigits: 1
+                    - label: Cached
+                      query: '(sum(increase(blocky_response_total{response_type="CACHED"}[24h])) / clamp_min(sum(increase(blocky_response_total[24h])), 1)) * 100'
+                      format:
+                        type: number
+                        suffix: "%"
+                        options:
+                          maximumFractionDigits: 1
+                    - label: Denylist
+                      query: 'max(blocky_denylist_cache_entries)'
+                      format:
+                        type: number
+            - Authentik:
+                icon: authentik.png
+                href: https://authentik.${EXTERNAL_DOMAIN}
+                description: Identity Provider / SSO
+                siteMonitor: http://authentik-server.authentik.svc/-/health/live/
+                namespace: authentik
+                app: authentik
+                podSelector: ""
+                widget:
+                  type: authentik
+                  version: 2
+                  url: http://authentik-server.authentik.svc
+                  key: "{{HOMEPAGE_VAR_AUTHENTIK_API_KEY}}"
+                  fields: ["users", "loginsLast24H", "failedLoginsLast24H"]
+            - LCG Scraper:
+                icon: python.png
+                description: Weekly CronJob
+                namespace: scraper
+                app: lcg-scraper
+                podSelector: ""
+                widget:
+                  type: prometheusmetric
+                  url: http://kube-prometheus-kube-prome-prometheus.monitoring.svc:9090
+                  metrics:
+                    - label: Last Success
+                      query: 'time() - max(kube_cronjob_status_last_successful_time{cronjob="lcg-scraper"})'
+                      format:
+                        type: duration
+                    - label: Active
+                      query: 'max(kube_cronjob_status_active{cronjob="lcg-scraper"})'
+                      format:
+                        type: number
+                    - label: Failed (7d)
+                      query: 'sum(increase(kube_job_status_failed{namespace="scraper"}[7d])) or vector(0)'
+                      format:
+                        type: number
       widgets.yaml: |
         - kubernetes:
             cluster:

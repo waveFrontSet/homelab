@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cnpg-custom-queries
+  labels:
+    cnpg.io/reload: ""
+data:
+  queries: |
+    immich_uploads:
+      primary: true
+      target_databases:
+        - immichdb
+      query: |
+        SELECT
+          count(*) FILTER (WHERE "createdAt" >= now() - interval '7 days') AS last_7d
+        FROM public.asset
+        WHERE "deletedAt" IS NULL
+          AND status = 'active'
+      metrics:
+        - last_7d:
+            usage: "GAUGE"
+            description: "Active Immich assets uploaded in the last 7 days"

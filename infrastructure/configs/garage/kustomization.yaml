@@ -5,3 +5,4 @@ resources:
   - garage-bootstrap.sops.yaml
   - helmrepo.yaml
   - helmrelease.yaml
+  - servicemonitor.yaml

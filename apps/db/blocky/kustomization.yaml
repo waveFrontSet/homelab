@@ -17,3 +17,4 @@ resources:
   - cnpg-db.yaml
   - cnpg-db-secret.sops.yaml
   - blocky-ui-secret.sops.yaml
+  - servicemonitor.yaml

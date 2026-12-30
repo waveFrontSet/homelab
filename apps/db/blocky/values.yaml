@@ -225,14 +225,7 @@ ingress:
   ui:
     className: traefik
     annotations:
-      gethomepage.dev/description: DNS Filtering
-      gethomepage.dev/enabled: "true"
-      gethomepage.dev/group: Cluster & Network
-      gethomepage.dev/icon: blocky.png
-      gethomepage.dev/name: Blocky
-      gethomepage.dev/app: blocky
-      gethomepage.dev/pod-selector: ""
-      gethomepage.dev/siteMonitor: http://blocky-svc.blocky.svc:4000/api/blocking/status
+      gethomepage.dev/enabled: "false"
     hosts:
       - host: blocky.${EXTERNAL_DOMAIN}
         paths:
