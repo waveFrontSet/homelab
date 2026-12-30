@@ -67,11 +67,12 @@ ingress:
     annotations:
       gethomepage.dev/description: Home automation
       gethomepage.dev/enabled: "true"
-      gethomepage.dev/group: Apps
+      gethomepage.dev/group: Smart Home
       gethomepage.dev/icon: home-assistant.png
       gethomepage.dev/name: Homeassistant
       gethomepage.dev/app: webserver
       gethomepage.dev/pod-selector: ""
+      gethomepage.dev/siteMonitor: http://homeassistant.homeassistant.svc:8123
     hosts:
       - host: homeassistant.${EXTERNAL_DOMAIN}
         paths:

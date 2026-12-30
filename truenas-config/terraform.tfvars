@@ -24,6 +24,19 @@ groups = {
     gid = 3103
     smb = false
   }
+  homepage = {
+    gid = 3104
+    smb = false
+  }
+}
+
+privileges = {
+  homepage_readonly = {
+    name         = "Homepage Read-Only"
+    local_groups = ["homepage"]
+    roles        = ["READONLY_ADMIN"]
+    web_shell    = false
+  }
 }
 
 # Built-in TrueNAS user/group `apps` (568:568) is used by Immich and ARMRIP and
@@ -48,6 +61,11 @@ service_accounts = {
     full_name = "LCG Scraper CronJob"
     uid       = 3103
     group     = "scraper"
+  }
+  homepage = {
+    full_name = "Homepage Dashboard (Read-Only)"
+    uid       = 3104
+    group     = "homepage"
   }
 }
 

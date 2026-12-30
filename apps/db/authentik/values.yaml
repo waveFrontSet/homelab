@@ -53,10 +53,11 @@ server:
     annotations:
       gethomepage.dev/description: Identity Provider / SSO
       gethomepage.dev/enabled: "true"
-      gethomepage.dev/group: Apps
+      gethomepage.dev/group: Cluster & Network
       gethomepage.dev/icon: authentik.png
       gethomepage.dev/name: Authentik
       gethomepage.dev/pod-selector: ""
+      gethomepage.dev/siteMonitor: http://authentik-server.authentik.svc/-/health/live/
     hosts:
       - authentik.${EXTERNAL_DOMAIN}
       - authentik.${LOCAL_DOMAIN}

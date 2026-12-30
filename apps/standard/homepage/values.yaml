@@ -26,6 +26,10 @@ controllers:
                 fieldPath: status.podIP
           - name: HOMEPAGE_ALLOWED_HOSTS
             value: "$(MY_POD_IP):3000,home.${LOCAL_DOMAIN},home.${EXTERNAL_DOMAIN},${EXTERNAL_DOMAIN}"
+        envFrom:
+          - secretRef:
+              name: homepage-secret
+              optional: true
         probes:
           liveness:
             enabled: true
@@ -62,6 +66,12 @@ serviceAccount:
     enabled: true
 defaultPodOptions:
   automountServiceAccountToken: true
+  # Pods resolve external domains via CoreDNS -> router -> public DNS.
+  # Pin TrueNAS to its LAN IP so the widget uses HTTPS with its ACME cert.
+  hostAliases:
+    - ip: "${NAS_IP}"
+      hostnames:
+        - nas.${EXTERNAL_DOMAIN}
 configMaps:
   config:
     enabled: true
@@ -69,17 +79,74 @@ configMaps:
       kubernetes.yaml: |
         mode: cluster
       settings.yaml: |
+        title: Homelab
         providers:
           longhorn:
-            url: http://longhorn.${LOCAL_DOMAIN}
+            url: http://longhorn-frontend.longhorn-system.svc
+        layout:
+          - Media & Everyday:
+              tab: Home
+              style: row
+              columns: 4
+          - Smart Home:
+              tab: Home
+              style: row
+              columns: 2
+          - Storage:
+              tab: Infra
+              style: row
+              columns: 3
+          - Cluster & Network:
+              tab: Infra
+              style: row
+              columns: 4
+          - Homelab:
+              tab: Infra
+          - Docs:
+              tab: Infra
       custom.css: ""
       custom.js: ""
       bookmarks.yaml: |
-        - Developer:
-            - Github:
+        - Homelab:
+            - GitHub Repo:
                 - abbr: GH
-                  href: https://github.com/
-      services.yaml: ""
+                  href: https://github.com/waveFrontSet/homelab
+            - Renovate PRs:
+                - abbr: PR
+                  href: https://github.com/waveFrontSet/homelab/pulls
+            - Cloudflare:
+                - abbr: CF
+                  href: https://dash.cloudflare.com/
+        - Docs:
+            - TrueNAS:
+                - abbr: TN
+                  href: https://www.truenas.com/docs/
+            - Talos:
+                - abbr: TL
+                  href: https://www.talos.dev/latest/
+            - Flux:
+                - abbr: FX
+                  href: https://fluxcd.io/flux/
+      services.yaml: |
+        - Storage:
+            - TrueNAS:
+                icon: truenas.png
+                href: https://nas.${EXTERNAL_DOMAIN}
+                description: NAS Storage
+                siteMonitor: https://nas.${EXTERNAL_DOMAIN}
+                widget:
+                  type: truenas
+                  url: https://nas.${EXTERNAL_DOMAIN}
+                  key: "{{HOMEPAGE_VAR_TRUENAS_API_KEY}}"
+                  version: 2
+                  enablePools: true
+            - Garage:
+                icon: garage.png
+                description: S3 compatible storage
+                siteMonitor: http://garage-release-admin.garage.svc:3903/health
+                namespace: garage
+                app: garage
+                podSelector: ""
       widgets.yaml: |
         - kubernetes:
             cluster:
@@ -93,6 +160,18 @@ configMaps:
               cpu: true
               memory: true
               showLabel: true
+        - longhorn:
+            expanded: true
+            total: true
+            labels: true
+            nodes: true
+        - openmeteo:
+            label: "{{HOMEPAGE_VAR_WEATHER_LABEL}}"
+            latitude: "{{HOMEPAGE_VAR_WEATHER_LAT}}"
+            longitude: "{{HOMEPAGE_VAR_WEATHER_LON}}"
+            timezone: Europe/Berlin
+            units: metric
+            cache: 5
         - search:
             provider: duckduckgo
             target: _blank

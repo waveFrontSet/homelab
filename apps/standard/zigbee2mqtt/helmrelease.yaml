@@ -113,11 +113,12 @@ spec:
       annotations:
         gethomepage.dev/description: Zigbee Over MQTT
         gethomepage.dev/enabled: "true"
-        gethomepage.dev/group: Apps
+        gethomepage.dev/group: Smart Home
         gethomepage.dev/icon: zigbee2mqtt.png
         gethomepage.dev/name: Z2M
         gethomepage.dev/app: zigbee2mqtt-zigbee2mqtt
         gethomepage.dev/pod-selector: ""
+        gethomepage.dev/siteMonitor: http://zigbee2mqtt-zigbee2mqtt.zigbee2mqtt.svc:8080
       hosts:
         - host: z2m.${EXTERNAL_DOMAIN}
           paths:

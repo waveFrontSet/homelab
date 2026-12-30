@@ -54,6 +54,17 @@ variable "groups" {
   default = {}
 }
 
+variable "privileges" {
+  description = "Local TrueNAS RBAC privileges mapping managed groups to predefined roles (e.g. READONLY_ADMIN)."
+  type = map(object({
+    name         = optional(string)
+    local_groups = list(string)
+    roles        = list(string)
+    web_shell    = optional(bool, false)
+  }))
+  default = {}
+}
+
 variable "service_accounts" {
   description = "Non-interactive service accounts (e.g. for Kubernetes workload UIDs). Always created with password_disabled = true and smb = false."
   type = map(object({

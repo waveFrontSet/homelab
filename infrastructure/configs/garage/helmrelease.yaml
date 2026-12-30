@@ -94,14 +94,6 @@ spec:
         web:
           enabled: false
           className: traefik
-          annotations:
-            gethomepage.dev/description: "S3 compatible storage"
-            gethomepage.dev/enabled: "true"
-            gethomepage.dev/group: Infrastructure
-            gethomepage.dev/icon: garage.png
-            gethomepage.dev/name: Garage
-            gethomepage.dev/app: garage
-            gethomepage.dev/pod-selector: ""
           hosts:
             - host: "*.web.garage.${EXTERNAL_DOMAIN}"
               paths:

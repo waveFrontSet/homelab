@@ -121,11 +121,12 @@ ingress:
     annotations:
       gethomepage.dev/description: Document Management
       gethomepage.dev/enabled: "true"
-      gethomepage.dev/group: Apps
+      gethomepage.dev/group: Media & Everyday
       gethomepage.dev/icon: paperless.png
       gethomepage.dev/name: Paperless
       gethomepage.dev/app: paperless
       gethomepage.dev/pod-selector: ""
+      gethomepage.dev/siteMonitor: http://paperless.paperless.svc:8000
     hosts:
       - host: paperless.${EXTERNAL_DOMAIN}
         paths:

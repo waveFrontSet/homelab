@@ -5,6 +5,7 @@ components:
 resources:
   - namespace.yaml
   - cluster-role.yaml
+  - homepage-secret.sops.yaml
 configMapGenerator:
   - name: homepage-values
     namespace: flux-system

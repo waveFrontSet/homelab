@@ -6,6 +6,15 @@ resource "truenas_group" "this" {
   smb  = each.value.smb
 }
 
+resource "truenas_privilege" "this" {
+  for_each = var.privileges
+
+  name         = coalesce(each.value.name, each.key)
+  local_groups = [for g in each.value.local_groups : truenas_group.this[g].gid]
+  roles        = each.value.roles
+  web_shell    = each.value.web_shell
+}
+
 resource "truenas_user" "service" {
   for_each = var.service_accounts
 
