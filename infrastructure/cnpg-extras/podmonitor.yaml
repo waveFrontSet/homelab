@@ -11,3 +11,6 @@ spec:
   podMetricsEndpoints:
     - port: metrics
       interval: 60s
+      relabelings:
+        - sourceLabels: [__meta_kubernetes_pod_label_cnpg_io_cluster]
+          targetLabel: cluster
