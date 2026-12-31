@@ -30,16 +30,14 @@ spec:
       backupTargetCredentialSecret: longhorn-garage-secret
     persistence:
       defaultClassReplicaCount: 3
+    metrics:
+      serviceMonitor:
+        enabled: true
+        additionalLabels:
+          release: kube-prometheus
     ingress:
       enabled: true
       host: longhorn.${EXTERNAL_DOMAIN}
       ingressClassName: traefik
       annotations:
-        gethomepage.dev/description: HA Storage
-        gethomepage.dev/enabled: "true"
-        gethomepage.dev/group: Storage
-        gethomepage.dev/icon: longhorn.png
-        gethomepage.dev/name: Longhorn
-        gethomepage.dev/app: longhorn-frontend
-        gethomepage.dev/pod-selector: ""
-        gethomepage.dev/siteMonitor: http://longhorn-frontend.longhorn-system.svc
+        gethomepage.dev/enabled: "false"

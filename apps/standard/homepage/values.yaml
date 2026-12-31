@@ -237,6 +237,34 @@ configMaps:
                   key: "{{HOMEPAGE_VAR_TRUENAS_API_KEY}}"
                   version: 2
                   enablePools: true
+            - Longhorn:
+                icon: longhorn.png
+                href: https://longhorn.${EXTERNAL_DOMAIN}
+                description: HA Storage
+                siteMonitor: http://longhorn-frontend.longhorn-system.svc
+                namespace: longhorn-system
+                app: longhorn-frontend
+                podSelector: ""
+                widget:
+                  type: prometheusmetric
+                  url: http://kube-prometheus-kube-prome-prometheus.monitoring.svc:9090
+                  metrics:
+                    - label: Healthy
+                      query: 'sum(longhorn_volume_robustness{state="healthy"})'
+                      format:
+                        type: number
+                    - label: Degraded
+                      query: 'sum(longhorn_volume_robustness{state=~"degraded|faulted"})'
+                      format:
+                        type: number
+                    - label: Used
+                      query: 'sum(longhorn_volume_actual_size_bytes)'
+                      format:
+                        type: bytes
+                    - label: Backups
+                      query: 'count(longhorn_backup_state == 3) or vector(0)'
+                      format:
+                        type: number
             - Garage:
                 icon: garage.png
                 description: S3 compatible storage
@@ -392,9 +420,6 @@ configMaps:
             - LCG Scraper:
                 icon: python.png
                 description: Weekly CronJob
-                namespace: scraper
-                app: lcg-scraper
-                podSelector: ""
                 widget:
                   type: prometheusmetric
                   url: http://kube-prometheus-kube-prome-prometheus.monitoring.svc:9090

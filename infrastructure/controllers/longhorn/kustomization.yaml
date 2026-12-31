@@ -9,3 +9,4 @@ resources:
   - helmrepo.yaml
   - helmrelease.yaml
   - ingress-extra.yaml
+  - networkpolicy-metrics.yaml
