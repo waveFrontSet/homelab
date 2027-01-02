@@ -229,16 +229,30 @@ datasets = {
   }
 
   fotos_immich = {
-    name = "Personal/Fotos-Immich"
+    name    = "Personal/Fotos-Immich"
+    acltype = "nfsv4"
+    aclmode = "PASSTHROUGH"
 
-    permissions = {
-      uid  = 568
-      gid  = 568
-      mode = "0770"
+    acl = {
+      uid        = 568
+      group      = "family"
+      owner_perm = "FULL_CONTROL"
+      group_perm = "READ"
+      # Remove (defaults to false) after the initial POSIX -> NFSv4 ACL cutover.
+      recursive = true
     }
 
     nfs_shares = {
       cluster = {}
+    }
+
+    smb_shares = {
+      smb = {
+        name    = "Fotos-Immich"
+        subpath = "library"
+        purpose = "MULTIPROTOCOL_SHARE"
+        ro      = true
+      }
     }
   }
 

@@ -154,24 +154,16 @@ persistence:
       server:
         machine-learning:
           - path: /dev/shm
-  library:
-    existingClaim: immich-library
-    advancedMounts:
-      server:
-        app:
-          - path: /usr/src/app/upload
-        machine-learning:
-          - path: /usr/src/app/upload
-  upload-originals:
+  upload:
     type: nfs
     server: ${NAS_IP}
     path: /mnt/Personal/Fotos-Immich
     advancedMounts:
       server:
         app:
-          - path: /usr/src/app/upload/library
+          - path: /usr/src/app/upload
         machine-learning:
-          - path: /usr/src/app/upload/library
+          - path: /usr/src/app/upload
             readOnly: true
   encoded-video:
     type: nfs
