@@ -8,7 +8,6 @@ resources:
   - namespace.yaml
   - cnpg-db.yaml
   - cnpg-db-secret.sops.yaml
-  - immich-library-pvc.yaml
   - immich-ml-cache-pvc.yaml
 patches:
   - target:
