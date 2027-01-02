@@ -238,12 +238,25 @@ datasets = {
       group      = "family"
       owner_perm = "FULL_CONTROL"
       group_perm = "READ"
-      # Remove (defaults to false) after the initial POSIX -> NFSv4 ACL cutover.
-      recursive = true
     }
 
     nfs_shares = {
-      cluster = {}
+      cluster = {
+        # Map Talos node root to `apps` (568:568) so runc can traverse
+        # /usr/src/app/upload when mounting nested NFS sub-mounts
+        # (encoded-video, thumbs) on top of it.
+        maproot_user  = "apps"
+        maproot_group = "apps"
+      }
+    }
+
+    smb_shares = {
+      smb = {
+        name    = "Fotos-Immich"
+        subpath = "library"
+        purpose = "MULTIPROTOCOL_SHARE"
+        ro      = true
+      }
     }
 
     smb_shares = {

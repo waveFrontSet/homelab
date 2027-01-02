@@ -165,14 +165,10 @@ persistence:
         machine-learning:
           - path: /usr/src/app/upload
             readOnly: true
-  encoded-video:
-    type: nfs
-    server: ${NAS_IP}
-    path: /mnt/Personal/Fotos-Immich/encoded-video
-    advancedMounts:
-      server:
-        app:
-          - path: /usr/src/app/upload/encoded-video
+  # Note: Personal/Fotos-Immich/encoded-video is an exported ZFS child dataset
+  # inside Personal/Fotos-Immich. Over NFSv4 it is auto-submounted transparently
+  # when traversed; mounting it a second time in the pod hits an NFSv4 automount
+  # dentry (runc fchdir: not a directory).
   thumbs:
     type: nfs
     server: ${NAS_IP}
